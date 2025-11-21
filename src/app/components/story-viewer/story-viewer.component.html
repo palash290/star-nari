@@ -9,13 +9,31 @@
   </div>
 
   <!-- Close Button -->
-  <button class="close-btn" (click)="close.emit()">✕</button>
-
-  <!-- User Info -->
-  <div class="user-info">
-    <img [src]="currentUser.profilePic" class="avatar" />
-    <p>{{ currentUser.userName }}</p>
+  <div class="d-flex align-items-center gap-3 justify-content-between pe-3">
+    <!-- User Info -->
+    <div class="user-info">
+      <img [src]="currentUser.profile_image ? currentUser.profile_image : 'img/np_pro.png'" class="avatar" />
+      <div>
+        <p class="mb-0">{{ currentUser?.full_name }}</p>
+        <p class="mb-0 ct_fs_12 ct_text_op_08">
+          {{currentMedia.created_at |
+          date:'d/M/yy, h:mm a'}}</p>
+      </div>
+    </div>
+    <div class="d-flex align-items-center gap-3 ">
+      <div *ngIf="myStory" class="dropdown ct_post_dropdown ng-star-inserted" style="cursor: pointer;"><i
+          id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false"
+          class="fa-solid fa-ellipsis text-white" (click)="pause()"></i>
+        <ul class="dropdown-menu">
+          <li><a data-bs-toggle="modal" data-bs-target="#delete_story" class="dropdown-item"
+              (click)="getPostId(currentUser)">Delete</a></li>
+        </ul>
+      </div>
+      <button class="ct_post_close_icon" (click)="close.emit()">✕</button>
+    </div>
   </div>
+
+
 
   <!-- Story content -->
   <div class="story-content" (mousedown)="pause()" (mouseup)="resume()" (touchstart)="pause()" (touchend)="resume()">
@@ -27,18 +45,18 @@
     <div class="tap-zone right" [style.pointer-events]="isCommentFocused ? 'none' : 'auto'" (click)="nextMedia()">
     </div>
 
-    <ng-container *ngIf="currentMedia.type == 'image'">
-      <img [src]="currentMedia.url" />
+    <ng-container *ngIf="currentMedia.type == 'IMAGE'">
+      <img [src]="currentMedia.url" style="object-fit: contain;" />
     </ng-container>
 
-    <ng-container *ngIf="currentMedia.type == 'video'">
-      <video #storyVideo [src]="currentMedia.url" autoplay muted playsinline></video>
+    <ng-container *ngIf="currentMedia.type == 'VIDEO'">
+      <video #storyVideo [src]="currentMedia.url" autoplay muted playsinline style="object-fit: contain;"></video>
     </ng-container>
   </div>
 
   <!-- Navigation arrows (next/prev user) -->
-  <button class="nav-btn left" (click)="prevUser()">&#10094;</button>
-  <button class="nav-btn right" (click)="nextUser()">&#10095;</button>
+  <button *ngIf="!myStory" class="nav-btn left" (click)="prevUser()">&#10094;</button>
+  <button *ngIf="!myStory" class="nav-btn right" (click)="nextUser()">&#10095;</button>
 
   <!-- Comment input -->
   <div class="position-relative comment-input">
@@ -48,4 +66,35 @@
         class="fa-solid fa-paper-plane"></i></button>
   </div>
 
+</div>
+
+
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="delete_story" tabindex="-1" aria-labelledby="delete_productLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0 pb-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body pb-5">
+        <div class="text-center">
+          <svg width="55" height="55" viewBox="0 0 55 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="27.5" cy="27.5" r="27.5" fill="#FF5353" />
+            <path
+              d="M41.99 36.7391L29.4018 14.0665C28.3521 12.9622 26.6487 12.9622 25.5989 14.0665L13.0097 36.7391C11.96 37.8423 11.96 39.633 13.0097 40.7383H41.989C43.0408 39.633 43.0408 37.8423 41.99 36.7391ZM26.341 22.2054C26.341 21.3286 27.0167 20.6189 27.8493 20.6189C28.6819 20.6189 29.3576 21.3286 29.3576 22.2054V29.6092C29.3576 30.485 28.6819 31.1958 27.8493 31.1958C27.0167 31.1958 26.341 30.485 26.341 29.6092V22.2054ZM27.8583 36.4927C27.0258 36.4927 26.3501 35.784 26.3501 34.9062C26.3501 34.0304 27.0258 33.3196 27.8583 33.3196C28.6909 33.3196 29.3666 34.0304 29.3666 34.9062C29.3666 35.784 28.6909 36.4927 27.8583 36.4927Z"
+              fill="white" />
+          </svg>
+        </div>
+        <h4 class="ct_fs_20 text-center ct_fw_600 mt-4">Are you sure you want to delete this story? </h4>
+        <div class="d-flex align-items-center gap-3 justify-content-center ct_mt_30 w-75 mx-auto">
+          <button type="button" class="ct_bringle_btn ct_outline_bringle_btn w-100" data-bs-dismiss="modal"
+            #closeModalDelete1>Cancel</button>
+          <button type="button" class="ct_bringle_btn w-100" (click)="deleteStory()">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

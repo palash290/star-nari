@@ -8,7 +8,6 @@ import { browserPopupRedirectResolver, GoogleAuthProvider, signInWithPopup } fro
 import { CommonService } from '../../services/common.service';
 import { Auth } from '@angular/fire/auth';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { environment } from '../../../environments/environment';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { FcmService } from '../../services/fcm.service';
 
@@ -30,12 +29,12 @@ export class LogInComponent {
     this.Form = this.fb.group({
       numbar: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(20), NoWhitespaceDirective.validate]],
     });
+    this.fcmToken = localStorage.getItem('fcmNari');
   }
 
   ngOnInit() {
-
     this.fcmService.listenForMessages();
-    this.getFcmToken();
+    //this.getFcmToken();
     // Check if LinkedIn redirected back with a "code"
     // this.route.queryParams.subscribe(params => {
     //   const code = params['code'];
@@ -59,7 +58,7 @@ export class LogInComponent {
     if (this.Form.valid) {
       this.loading = true
       const formURlData = new URLSearchParams()
-      formURlData.set('phone_number', this.Form.value.numbar)
+      formURlData.set('phone_number', `+91${this.Form.value.numbar}`)
       formURlData.set('fcm_token', this.fcmToken)
       this.service
         .post('public/login', formURlData.toString())

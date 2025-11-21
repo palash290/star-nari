@@ -1,0 +1,5 @@
+.ct_main_page_scroll {
+    height: auto;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+}

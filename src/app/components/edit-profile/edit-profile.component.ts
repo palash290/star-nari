@@ -6,7 +6,7 @@ import { CommonService } from '../../services/common.service';
 import { MyProfileComponent } from '../my-profile/my-profile.component';
 import { PhotoEditorComponent } from '../photo-editor/photo-editor.component';
 import { HeaderComponent } from '../header/header.component';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NzMessageService } from 'ng-zorro-antd/message';
 
@@ -36,7 +36,7 @@ export class EditProfileComponent {
   @ViewChild('closeBtn') closeBtn!: ElementRef<HTMLButtonElement>
 
   constructor(private fb: FormBuilder,
-    private service: CommonService, private toastr: NzMessageService) { }
+    private service: CommonService, private toastr: NzMessageService, private router: Router) { }
 
   imageCropped(event: ImageCroppedEvent) {
     this.croppedImageBlob = event.blob
@@ -150,6 +150,8 @@ export class EditProfileComponent {
         next: (res: any) => {
           this.loading = false;
           this.toastr.success(res.message);
+          this.router.navigateByUrl('/main/my-profile');
+          this.service.triggerRefresh();
         },
         error: (err) => {
           this.loading = false;

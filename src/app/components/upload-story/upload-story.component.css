@@ -1,0 +1,13 @@
+.ct_add_sotry_plus_icon {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    font-size: 10px;
+    bottom: 0px;
+    right: 6px;
+}

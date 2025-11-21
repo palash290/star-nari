@@ -1,63 +1,22 @@
 import { CommonModule } from '@angular/common';
 import { Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
-import {
-  trigger,
-  transition,
-  style,
-  animate,
-  query,
-  group,
-} from '@angular/animations';
-
-export interface Story {
-  id: number;
-  userName: string;
-  profilePic: string;
-  media: { type: 'image' | 'video'; url: string; duration: number }[];
-}
+import { NzMessageService } from 'ng-zorro-antd/message';
+import { CommonService } from '../../services/common.service';
 
 @Component({
   selector: 'app-story-viewer',
   imports: [CommonModule],
   templateUrl: './story-viewer.component.html',
   styleUrl: './story-viewer.component.css',
-  // animations: [
-  //   trigger('storySlideAnimation', [
-  //     transition(':increment', [
-  //       // going to next user → slide left
-  //       group([
-  //         query(':enter', [
-  //           style({ transform: 'translateX(100%)', opacity: 0 }),
-  //           animate('400ms ease', style({ transform: 'translateX(0)', opacity: 1 }))
-  //         ]),
-  //         query(':leave', [
-  //           style({ transform: 'translateX(0)', opacity: 1 }),
-  //           animate('400ms ease', style({ transform: 'translateX(-100%)', opacity: 0 }))
-  //         ])
-  //       ])
-  //     ]),
-  //     transition(':decrement', [
-  //       // going to previous user → slide right
-  //       group([
-  //         query(':enter', [
-  //           style({ transform: 'translateX(-100%)', opacity: 0 }),
-  //           animate('400ms ease', style({ transform: 'translateX(0)', opacity: 1 }))
-  //         ]),
-  //         query(':leave', [
-  //           style({ transform: 'translateX(0)', opacity: 1 }),
-  //           animate('400ms ease', style({ transform: 'translateX(100%)', opacity: 0 }))
-  //         ])
-  //       ])
-  //     ])
-  //   ])
-  // ]
 })
 export class StoryViewerComponent {
 
-  @Input() stories: Story[] = [];
+  @Input() stories: any[] = [];
   @Input() activeIndex = 0;
+  @Input() myStory: boolean = true;
   @Output() close = new EventEmitter<void>();
   @ViewChild('storyVideo') storyVideoRef?: ElementRef<HTMLVideoElement>;
+  @ViewChild('closeModalDelete1') closeModalDelete1!: ElementRef;
 
   currentMediaIndex = 0;
   progress = 0;
@@ -65,7 +24,7 @@ export class StoryViewerComponent {
   isPaused = false;
 
   pressStartTime: number | null = null;
-  pressThreshold = 200; // ms, adjust as needed
+  pressThreshold = 200;
   isLongPress = false;
 
   get currentUser() {
@@ -76,58 +35,11 @@ export class StoryViewerComponent {
     return this.currentUser.media[this.currentMediaIndex];
   }
 
+  constructor(private commonService: CommonService, private toastr: NzMessageService) { }
+
   ngOnInit() {
     this.startProgress();
   }
-
-  // startProgress() {
-  //   clearInterval(this.interval);
-  //   this.progress = 0;
-  //   const media = this.currentMedia;
-  //   const step = 100 / (media.duration * 10); // 10 times per sec
-
-  //   this.interval = setInterval(() => {
-  //     if (!this.isPaused) {
-  //       this.progress += step;
-  //       if (this.progress >= 100) {
-  //         this.nextMedia();
-  //       }
-  //     }
-  //   }, 100);
-  // }
-
-  // pause() {
-  //   this.isPaused = true;
-  //   this.isLongPress = false;
-  //   this.pressStartTime = Date.now();
-
-  //   clearInterval(this.interval);
-
-  //   const videoEl = this.storyVideoRef?.nativeElement;
-  //   if (videoEl && !videoEl.paused) {
-  //     videoEl.pause();
-  //   }
-  // }
-
-  // resume(event?: MouseEvent | TouchEvent) {
-  //   const pressDuration = Date.now() - (this.pressStartTime || 0);
-  //   this.isPaused = false;
-
-  //   if (pressDuration > this.pressThreshold) {
-  //     // 👇 Long press → pause/resume only, no navigation
-  //     this.isLongPress = true;
-  //     event?.stopPropagation(); // Prevent tap-zone click event
-  //   }
-
-  //   const videoEl = this.storyVideoRef?.nativeElement;
-  //   if (videoEl && videoEl.paused) {
-  //     videoEl.play();
-  //   }
-
-  //   this.startProgress();
-
-  //   this.pressStartTime = null;
-  // }
 
   currentProgressValue = 0; // store current progress during pause
 
@@ -181,8 +93,6 @@ export class StoryViewerComponent {
       // clear the long-press flag after 250ms so later taps still work
       setTimeout(() => {
         this.isLongPress = false;
-        // console.log optional for debugging:
-        // console.log('isLongPress cleared after timeout');
       }, 250);
     }
 
@@ -206,7 +116,6 @@ export class StoryViewerComponent {
 
   nextMedia() {
     if (this.isLongPress) {
-      // ignore the click if it was a long press
       return;
     }
 
@@ -285,7 +194,7 @@ export class StoryViewerComponent {
   }
 
   onCommentBlur() {
-    debugger
+    // debugger
     this.isCommentFocused = false;
     if (!this.isMobile()) {
       this.resume();
@@ -295,6 +204,32 @@ export class StoryViewerComponent {
   // Helper to detect mobile
   isMobile(): boolean {
     return /Mobi|Android/i.test(navigator.userAgent);
+  }
+
+  deleteStoryId: any;
+
+  getPostId(postId: any) {
+    this.deleteStoryId = postId.media[0].post_id;
+  }
+
+  deleteStory() {
+    this.commonService.delete(`post/stories/${this.deleteStoryId}`).subscribe({
+      next: (resp: any) => {
+        this.toastr.success(resp.message);
+        this.onChildButtonClick();
+        this.close.emit();
+        this.closeModalDelete1.nativeElement.click();
+      },
+      error: error => {
+        console.log(error.message);
+      }
+    });
+  }
+
+  @Output() childButtonClicked = new EventEmitter<void>();
+
+  onChildButtonClick() {
+    this.childButtonClicked.emit();
   }
 
 

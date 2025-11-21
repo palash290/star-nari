@@ -52,11 +52,11 @@ export const settingsRoutes: Routes = [
                 path: 'hosted-contests',
                 loadComponent: () => import('./hosted-contests/hosted-contests.component').then(m => m.HostedContestsComponent)
             },
-             {
+            {
                 path: 'view-contest',
                 loadComponent: () => import('./hosted-contests/view-contest/view-contest.component').then(m => m.ViewContestComponent)
             },
-             {
+            {
                 path: 'contest-entry-details',
                 loadComponent: () => import('./hosted-contests/contest-entry-detail/contest-entry-detail.component').then(m => m.ContestEntryDetailComponent)
             },
@@ -76,6 +76,23 @@ export const settingsRoutes: Routes = [
             {
                 path: 'termsConditions',
                 loadComponent: () => import('./terms-conditions/terms-conditions.component').then(m => m.TermsConditionsComponent)
+            },
+
+            {
+                path: 'my-groups',
+                loadComponent: () => import('./my-groups/my-groups.component').then(m => m.MyGroupsComponent)
+            },
+            {
+                path: 'group-details',
+                loadComponent: () => import('./my-groups/my-group-details/my-group-details.component').then(m => m.MyGroupDetailsComponent)
+            },
+            {
+                path: 'group-requests',
+                loadComponent: () => import('./group-requests/group-requests.component').then(m => m.GroupRequestsComponent)
+            },
+            {
+                path: 'requested-group-list',
+                loadComponent: () => import('./group-requests/request-group-list/request-group-list.component').then(m => m.RequestGroupListComponent)
             },
 
         ]

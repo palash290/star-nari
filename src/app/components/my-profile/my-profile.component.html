@@ -6,947 +6,707 @@
 </div>
 
 <div #psdkContainer id="psdkContainer"></div> -->
-<div class="ct_right_content_main">
-    <div class="container-fluid">
-        <div class="row">
-            <app-header></app-header>
-        </div>
 
-        <div class="row mt-4">
-            <div class="col-md-12">
-                <div class="d-flex align-items-center gap-3 justify-content-between ct_flex_col_575">
-                    <h4 class="ct_fs_32 ct_fw_600 ct_bringle_text mb-0">
-                        <a routerLink="/main/home" class="ct_bringle_text"><i
-                                class="fa-solid fa-angle-left me-2"></i></a>
-                        My Profile
-                    </h4>
-                    <a routerLink="/main/edit-profile" class="ct_bringle_btn ct_w_100_575">Edit Profile</a>
-                </div>
+
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="d-flex align-items-center gap-3 justify-content-between ct_flex_col_575">
+            <h4 class="ct_fs_32 ct_fw_600 ct_bringle_text mb-0">
+                <a (click)="backClicked()" class="ct_bringle_text"><i class="fa-solid fa-angle-left me-2"></i></a>
+                My Profile
+            </h4>
+            @if(!singleUserId){
+            <a routerLink="/main/edit-profile" class="ct_bringle_btn ct_w_100_575">Edit Profile</a>
+            }
+
+        </div>
+    </div>
+</div>
+
+
+<div class="row ct_mt_55">
+    <div class="col-md-12">
+        <div class="ct_profile_main_card">
+            <div class="ct_setting_icon">
+                <a routerLink="/main/settings/rewards"><img src="/img/setting_icon.svg" alt=""></a>
             </div>
-        </div>
-
-
-        <div class="row ct_mt_55">
-            <div class="col-md-12">
-                <div class="ct_profile_main_card">
-                    <div class="ct_setting_icon">
-                        <a routerLink="/main/settings/rewards"><img src="/img/setting_icon.svg" alt=""></a>
-                    </div>
-                    <div class="d-flex align-items-center justify-content-between gap-3 ct_flex_col_767">
-                        <div class="d-flex align-items-center gap-3 ct_flex_1 ct_w_100_767">
-                            <div class="ct_profile_img2">
-                                <img [src]="data?.profile_image ? data?.profile_image : '/img/np_pro.png'" alt="">
-
-                            </div>
-                            <div class="ct_pt_30">
-                                <h4 class="ct_fs_26 ct_fw_600 ct_bringle_text mb-0">{{data?.full_name}}</h4>
-                                <p class="mb-0 ct_fs_24">{{ dob }} years</p>
-                            </div>
-
-                        </div>
-                        <div class="ct_pt_30 ct_w_100_767">
-                            <ul class="ct_prodile_follower_list">
-                                <li data-bs-target="#ct_follower_modal" data-bs-toggle="modal">
-                                    <h4 class="ct_fs_24 ct_bringle_text mb-2">517K</h4>
-                                    <p class="mb-0 ct_bringle_text ct_text_op_05">Followers</p>
-                                </li>
-                                <li></li>
-                                <li data-bs-target="#ct_following_modal" data-bs-toggle="modal">
-                                    <h4 class="ct_fs_24 ct_bringle_text mb-2">517K</h4>
-                                    <p class="mb-0 ct_bringle_text ct_text_op_05">Following</p>
-                                </li>
-                            </ul>
-                        </div>
+            <div class="d-flex align-items-center justify-content-between gap-3 ct_flex_col_767">
+                <div class="d-flex align-items-center gap-3 ct_flex_1 ct_w_100_767">
+                    <div class="ct_profile_img2">
+                        <img [src]="data?.profile_image ? data?.profile_image : '/img/np_pro.png'" alt="">
 
                     </div>
-
-                    <div class="d-flex align-items-end gap-3 justify-content-between mt-4 ct_flex_col_575">
-                        <div>
-                            <h4 class="ct_fs_22 ct_fw_600">About</h4>
-                            <p class="mb-0">{{data?.bio}}</p>
-                        </div>
-                        <!-- <div class="ct_w_100_575">
-                        <button class="ct_bringle_btn ct_white_nowrap ct_w_100_575">Follow</button>
-                      </div> -->
-
+                    <div class="ct_pt_30">
+                        <h4 class="ct_fs_26 ct_fw_600 ct_bringle_text mb-0">{{data?.full_name}}</h4>
+                        <p class="mb-0 ct_fs_24">{{ dob }} years</p>
                     </div>
 
                 </div>
-
-
-
-                <div class="ct_white_bg ct_light_white_bg ct_mt_30">
-                    <ul class="nav nav-pills mb-3 ct_custom_tabs w-100 justify-content-around" id="pills-tab"
-                        role="tablist">
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link active" id="pills-About-tab" data-bs-toggle="pill"
-                                data-bs-target="#pills-About" type="button" role="tab" aria-controls="pills-About"
-                                aria-selected="true">
-                                <svg width="34" height="34" viewBox="0 0 34 34" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path
-                                        d="M10.55 1.25H4.00556C3.27474 1.25 2.57385 1.54032 2.05708 2.05708C1.54032 2.57385 1.25 3.27474 1.25 4.00556V10.55C1.25 10.9119 1.32127 11.2702 1.45975 11.6045C1.59823 11.9388 1.80121 12.2426 2.05708 12.4985C2.31296 12.7543 2.61673 12.9573 2.95105 13.0958C3.28537 13.2343 3.64369 13.3056 4.00556 13.3056H10.55C10.9119 13.3056 11.2702 13.2343 11.6045 13.0958C11.9388 12.9573 12.2426 12.7543 12.4985 12.4985C12.7543 12.2426 12.9573 11.9388 13.0958 11.6045C13.2343 11.2702 13.3056 10.9119 13.3056 10.55V4.00556C13.3056 3.27474 13.0152 2.57385 12.4985 2.05708C11.9817 1.54032 11.2808 1.25 10.55 1.25ZM29.4944 1.25H22.95C22.2192 1.25 21.5183 1.54032 21.0015 2.05708C20.4848 2.57385 20.1944 3.27474 20.1944 4.00556V10.55C20.1944 11.2808 20.4848 11.9817 21.0015 12.4985C21.5183 13.0152 22.2192 13.3056 22.95 13.3056H29.4944C30.2253 13.3056 30.9261 13.0152 31.4429 12.4985C31.9597 11.9817 32.25 11.2808 32.25 10.55V4.00556C32.25 3.27474 31.9597 2.57385 31.4429 2.05708C30.9261 1.54032 30.2253 1.25 29.4944 1.25ZM10.55 20.1944H4.00556C3.27474 20.1944 2.57385 20.4848 2.05708 21.0015C1.54032 21.5183 1.25 22.2192 1.25 22.95V29.4944C1.25 30.2253 1.54032 30.9261 2.05708 31.4429C2.57385 31.9597 3.27474 32.25 4.00556 32.25H10.55C11.2808 32.25 11.9817 31.9597 12.4985 31.4429C13.0152 30.9261 13.3056 30.2253 13.3056 29.4944V22.95C13.3056 22.2192 13.0152 21.5183 12.4985 21.0015C11.9817 20.4848 11.2808 20.1944 10.55 20.1944ZM29.4944 20.1944H22.95C22.2192 20.1944 21.5183 20.4848 21.0015 21.0015C20.4848 21.5183 20.1944 22.2192 20.1944 22.95V29.4944C20.1944 30.2253 20.4848 30.9261 21.0015 31.4429C21.5183 31.9597 22.2192 32.25 22.95 32.25H29.4944C30.2253 32.25 30.9261 31.9597 31.4429 31.4429C31.9597 30.9261 32.25 30.2253 32.25 29.4944V22.95C32.25 22.2192 31.9597 21.5183 31.4429 21.0015C30.9261 20.4848 30.2253 20.1944 29.4944 20.1944Z"
-                                        stroke="#A8ADB0" stroke-width="2.5" stroke-miterlimit="10"
-                                        stroke-linejoin="round" />
-                                </svg>
-
-                            </button>
+                <div class="ct_pt_30 ct_w_100_767">
+                    <ul class="ct_prodile_follower_list">
+                        <li data-bs-target="#ct_follower_modal" data-bs-toggle="modal" (click)="getFollowers()"
+                            style="cursor: pointer;">
+                            <h4 class="ct_fs_24 ct_bringle_text mb-2">{{data?.total_followers}}</h4>
+                            <p class="mb-0 ct_bringle_text ct_text_op_05">Followers</p>
                         </li>
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="pills-Feed-tab" data-bs-toggle="pill"
-                                data-bs-target="#pills-Feed" type="button" role="tab" aria-controls="pills-Feed"
-                                aria-selected="false" tabindex="-1">
-                                <svg width="37" height="34" viewBox="0 0 37 34" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path
-                                        d="M2.94922 13.5557V29.0557C2.94922 29.9692 3.31211 30.8453 3.95807 31.4913C4.60403 32.1372 5.48014 32.5001 6.39366 32.5001H30.5048C31.4183 32.5001 32.2944 32.1372 32.9404 31.4913C33.5863 30.8453 33.9492 29.9692 33.9492 29.0557V13.5557"
-                                        stroke="#A8ADB0" stroke-opacity="0.6" stroke-width="3" />
-                                    <path
-                                        d="M23.3314 32.4999V22.1666C23.3314 21.2531 22.9685 20.377 22.3225 19.731C21.6766 19.0851 20.8005 18.7222 19.8869 18.7222H16.4425C15.529 18.7222 14.6529 19.0851 14.0069 19.731C13.3609 20.377 12.998 21.2531 12.998 22.1666V32.4999"
-                                        stroke="#A8ADB0" stroke-opacity="0.6" stroke-width="3" stroke-miterlimit="16" />
-                                    <path
-                                        d="M35.3595 12.4602L32.4421 2.24917C32.3803 2.03328 32.2499 1.84339 32.0706 1.70821C31.8913 1.57304 31.6729 1.49995 31.4484 1.5H24.4785L25.2966 11.3236C25.3092 11.4814 25.3592 11.6341 25.4425 11.7688C25.5257 11.9036 25.6398 12.0166 25.7753 12.0986C26.447 12.4998 27.7593 13.2404 28.7841 13.5556C30.5338 14.0946 33.0896 13.9 34.5466 13.7209C34.6883 13.7026 34.8242 13.6536 34.945 13.5773C35.0657 13.501 35.1684 13.3993 35.2458 13.2793C35.3232 13.1593 35.3735 13.0238 35.3931 12.8823C35.4128 12.7409 35.4013 12.5968 35.3595 12.4602Z"
-                                        stroke="#A8ADB0" stroke-opacity="0.6" stroke-width="3" />
-                                    <path
-                                        d="M21.8931 13.5556C22.8714 13.2542 24.1114 12.567 24.8037 12.1571C24.9648 12.0607 25.0955 11.9209 25.1808 11.7537C25.2661 11.5865 25.3025 11.3986 25.2859 11.2116L24.4765 1.5H12.4209L11.6115 11.2116C11.5946 11.3989 11.6308 11.5871 11.7161 11.7547C11.8014 11.9223 11.9323 12.0623 12.0937 12.1588C12.786 12.567 14.026 13.2542 15.0043 13.5556C17.5755 14.3478 19.3219 14.3478 21.8931 13.5556Z"
-                                        stroke="#A8ADB0" stroke-opacity="0.6" stroke-width="3" />
-                                    <path
-                                        d="M4.45936 2.24917L1.54191 12.4619C1.50073 12.5983 1.48973 12.742 1.50965 12.8831C1.52958 13.0241 1.57996 13.1591 1.65731 13.2787C1.73465 13.3984 1.8371 13.4997 1.95755 13.5758C2.078 13.6518 2.21355 13.7008 2.3548 13.7192C3.81008 13.9 6.36758 14.0929 8.11736 13.5556C9.14208 13.2404 10.4561 12.4998 11.1261 12.1003C11.2618 12.0181 11.3761 11.9048 11.4593 11.7698C11.5426 11.6347 11.5925 11.4817 11.6049 11.3236L12.4229 1.5H5.45308C5.22854 1.49995 5.01009 1.57304 4.83079 1.70821C4.6515 1.84339 4.52111 2.03328 4.45936 2.24917Z"
-                                        stroke="#A8ADB0" stroke-opacity="0.6" stroke-width="3" />
-                                </svg>
-
-                            </button>
+                        <li></li>
+                        <li data-bs-target="#ct_following_modal" data-bs-toggle="modal" (click)="getFollowing()"
+                            style="cursor: pointer;">
+                            <h4 class="ct_fs_24 ct_bringle_text mb-2">{{data?.total_following}}</h4>
+                            <p class="mb-0 ct_bringle_text ct_text_op_05">Following</p>
                         </li>
-
                     </ul>
+                </div>
 
-                    <div class="tab-content ct_mt_55" id="pills-tabContent">
-                        <div class="tab-pane fade active show px-md-5" id="pills-About" role="tabpanel"
-                            aria-labelledby="pills-About-tab">
+            </div>
 
-                            <div class="ct_grid_3">
-                                <div class="ct_post_feed_img" data-bs-toggle="modal"
-                                    data-bs-target="#ct_post_full_view_modal">
-                                    <img src="/img/listed_img_20.jpg" alt="">
-                                    <div class="ct_post_feed_likhe_over ct_like_comment_div">
+            <div class="d-flex align-items-end gap-3 justify-content-between mt-4 ct_flex_col_575">
+                <div>
+                    <h4 class="ct_fs_22 ct_fw_600">About</h4>
+                    <p class="mb-0">{{data?.bio}}</p>
+                </div>
+                @if(userId != data?.user_id){
+                @if(data?.is_following){
+                <div class="d-flex justify-content-center gap-2">
+                    <div class="ct_w_100_575">
+                        <button class="ct_bringle_btn ct_white_nowrap ct_w_100_575"
+                            (click)="toggleFollowCoach(data?.user_id)">Following</button>
+                    </div>
 
-                                        <ul>
-                                            <li>
-                                                <div
-                                                    class="ct_like_btn d-flex align-items-center gap-2 ct_cursor_pointer active">
-                                                    <!-- show this class ct_active_like when user will like  -->
-                                                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg">
-                                                        <path
-                                                            d="M8.00745 3.43164C4.84976 3.43164 2.28906 5.96603 2.28906 9.09285C2.28906 11.6169 3.28978 17.6075 13.1403 23.6633C13.3169 23.7701 13.5194 23.8265 13.7258 23.8265C13.9323 23.8265 14.1347 23.7701 14.3114 23.6633C24.1631 17.6075 25.1626 11.6169 25.1626 9.09285C25.1626 5.96603 22.6019 3.43164 19.4442 3.43164C16.2865 3.43164 13.7258 6.86268 13.7258 6.86268C13.7258 6.86268 11.1651 3.43164 8.00745 3.43164Z"
-                                                            stroke="#58003F" stroke-width="1.90613"
-                                                            stroke-linecap="round" stroke-linejoin="round"></path>
-                                                    </svg>
-
-                                                    <p class="mb-0 ct_fw_500">12.5 K</p>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <div
-                                                    class="ct_comment_bnt d-flex align-items-center gap-2 ct_cursor_pointer">
-                                                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg">
-                                                        <path
-                                                            d="M4.91842 19.1001C3.60758 16.9498 3.13052 14.3935 3.57755 11.9152C4.02458 9.43686 5.36468 7.20839 7.34418 5.65159C9.32369 4.0948 11.8052 3.31772 14.3191 3.46744C16.833 3.61715 19.2048 4.68328 20.9855 6.46401C22.7663 8.24475 23.8324 10.6165 23.9821 13.1304C24.1318 15.6443 23.3547 18.1258 21.7979 20.1053C20.2411 22.0848 18.0127 23.4249 15.5343 23.872C13.056 24.319 10.4997 23.842 8.34945 22.5311L3.43163 24.0179L4.91842 19.1001Z"
-                                                            stroke="#58003F" stroke-width="1.90613"
-                                                            stroke-linecap="round" stroke-linejoin="round"></path>
-                                                    </svg>
-
-                                                    <p class="mb-0 ct_fw_500">657</p>
-                                                </div>
-                                            </li>
-                                            <li class="ct_book_mark_icon ct_cursor_pointer">
-                                                <!-- add this class ct_book_mark_icon_active when user will book marked  -->
-                                                <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M14.868 8.06354V4.57532C14.868 4.272 14.9884 3.9811 15.2029 3.76662C15.4174 3.55213 15.7083 3.43164 16.0116 3.43164C16.3117 3.4329 16.5992 3.55202 16.8122 3.76331L24.818 11.7691C24.9251 11.8754 25.0102 12.0019 25.0683 12.1412C25.1264 12.2806 25.1562 12.4301 25.1562 12.5811C25.1562 12.732 25.1264 12.8815 25.0683 13.0209C25.0102 13.1603 24.9251 13.2868 24.818 13.3931L16.8122 21.3988C16.6517 21.5562 16.4483 21.6628 16.2275 21.7052C16.0067 21.7476 15.7783 21.7241 15.5709 21.6374C15.3634 21.5508 15.1861 21.4049 15.0611 21.2181C14.9361 21.0312 14.8689 20.8116 14.868 20.5868V17.0414H13.8958C12.0889 17.0145 10.2978 17.381 8.64672 18.1157C6.99568 18.8504 5.52429 19.9356 4.33468 21.2959C4.19132 21.4868 3.99183 21.628 3.76417 21.6998C3.53652 21.7715 3.29211 21.7703 3.0652 21.6962C2.83428 21.6183 2.6343 21.4686 2.4944 21.269C2.35451 21.0695 2.28201 20.8305 2.2875 20.5868C2.2875 10.1565 11.5284 8.37233 14.868 8.06354ZM13.8958 14.7312C14.6607 14.7297 15.4249 14.7794 16.1832 14.8799C16.4539 14.9209 16.701 15.0578 16.8794 15.2656C17.0578 15.4734 17.1557 15.7382 17.1553 16.0121V17.8305L22.3934 12.5811L17.1553 7.33158V9.15003C17.1553 9.45335 17.0348 9.74425 16.8203 9.95873C16.6059 10.1732 16.315 10.2937 16.0116 10.2937C14.9709 10.2937 6.7364 10.5224 4.95227 17.6476C7.5419 15.7383 10.6785 14.7155 13.8958 14.7312Z"
-                                                        fill="#58003F"></path>
-                                                </svg>
-                                            </li>
-                                        </ul>
-
-
-                                    </div>
-
-
-                                </div>
-                                <div class="ct_post_feed_img" data-bs-toggle="modal"
-                                    data-bs-target="#ct_post_full_view_modal">
-                                    <img src="/img/listed_img_14.png" alt="">
-                                    <div class="ct_post_feed_likhe_over ct_like_comment_div">
-
-                                        <ul>
-                                            <li>
-                                                <div
-                                                    class="ct_like_btn d-flex align-items-center gap-2 ct_cursor_pointer active">
-                                                    <!-- show this class ct_active_like when user will like  -->
-                                                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg">
-                                                        <path
-                                                            d="M8.00745 3.43164C4.84976 3.43164 2.28906 5.96603 2.28906 9.09285C2.28906 11.6169 3.28978 17.6075 13.1403 23.6633C13.3169 23.7701 13.5194 23.8265 13.7258 23.8265C13.9323 23.8265 14.1347 23.7701 14.3114 23.6633C24.1631 17.6075 25.1626 11.6169 25.1626 9.09285C25.1626 5.96603 22.6019 3.43164 19.4442 3.43164C16.2865 3.43164 13.7258 6.86268 13.7258 6.86268C13.7258 6.86268 11.1651 3.43164 8.00745 3.43164Z"
-                                                            stroke="#58003F" stroke-width="1.90613"
-                                                            stroke-linecap="round" stroke-linejoin="round"></path>
-                                                    </svg>
-
-                                                    <p class="mb-0 ct_fw_500">12.5 K</p>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <div
-                                                    class="ct_comment_bnt d-flex align-items-center gap-2 ct_cursor_pointer">
-                                                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg">
-                                                        <path
-                                                            d="M4.91842 19.1001C3.60758 16.9498 3.13052 14.3935 3.57755 11.9152C4.02458 9.43686 5.36468 7.20839 7.34418 5.65159C9.32369 4.0948 11.8052 3.31772 14.3191 3.46744C16.833 3.61715 19.2048 4.68328 20.9855 6.46401C22.7663 8.24475 23.8324 10.6165 23.9821 13.1304C24.1318 15.6443 23.3547 18.1258 21.7979 20.1053C20.2411 22.0848 18.0127 23.4249 15.5343 23.872C13.056 24.319 10.4997 23.842 8.34945 22.5311L3.43163 24.0179L4.91842 19.1001Z"
-                                                            stroke="#58003F" stroke-width="1.90613"
-                                                            stroke-linecap="round" stroke-linejoin="round"></path>
-                                                    </svg>
-
-                                                    <p class="mb-0 ct_fw_500">657</p>
-                                                </div>
-                                            </li>
-                                            <li class="ct_book_mark_icon ct_cursor_pointer">
-                                                <!-- add this class ct_book_mark_icon_active when user will book marked  -->
-                                                <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M14.868 8.06354V4.57532C14.868 4.272 14.9884 3.9811 15.2029 3.76662C15.4174 3.55213 15.7083 3.43164 16.0116 3.43164C16.3117 3.4329 16.5992 3.55202 16.8122 3.76331L24.818 11.7691C24.9251 11.8754 25.0102 12.0019 25.0683 12.1412C25.1264 12.2806 25.1562 12.4301 25.1562 12.5811C25.1562 12.732 25.1264 12.8815 25.0683 13.0209C25.0102 13.1603 24.9251 13.2868 24.818 13.3931L16.8122 21.3988C16.6517 21.5562 16.4483 21.6628 16.2275 21.7052C16.0067 21.7476 15.7783 21.7241 15.5709 21.6374C15.3634 21.5508 15.1861 21.4049 15.0611 21.2181C14.9361 21.0312 14.8689 20.8116 14.868 20.5868V17.0414H13.8958C12.0889 17.0145 10.2978 17.381 8.64672 18.1157C6.99568 18.8504 5.52429 19.9356 4.33468 21.2959C4.19132 21.4868 3.99183 21.628 3.76417 21.6998C3.53652 21.7715 3.29211 21.7703 3.0652 21.6962C2.83428 21.6183 2.6343 21.4686 2.4944 21.269C2.35451 21.0695 2.28201 20.8305 2.2875 20.5868C2.2875 10.1565 11.5284 8.37233 14.868 8.06354ZM13.8958 14.7312C14.6607 14.7297 15.4249 14.7794 16.1832 14.8799C16.4539 14.9209 16.701 15.0578 16.8794 15.2656C17.0578 15.4734 17.1557 15.7382 17.1553 16.0121V17.8305L22.3934 12.5811L17.1553 7.33158V9.15003C17.1553 9.45335 17.0348 9.74425 16.8203 9.95873C16.6059 10.1732 16.315 10.2937 16.0116 10.2937C14.9709 10.2937 6.7364 10.5224 4.95227 17.6476C7.5419 15.7383 10.6785 14.7155 13.8958 14.7312Z"
-                                                        fill="#58003F"></path>
-                                                </svg>
-                                            </li>
-                                        </ul>
-
-
-                                    </div>
-
-
-                                </div>
-                                <div class="ct_post_feed_img" data-bs-toggle="modal"
-                                    data-bs-target="#ct_post_full_view_modal">
-                                    <img src="/img/profile_3.jpg" alt="">
-                                    <div class="ct_post_feed_likhe_over ct_like_comment_div">
-
-                                        <ul>
-                                            <li>
-                                                <div
-                                                    class="ct_like_btn d-flex align-items-center gap-2 ct_cursor_pointer active">
-                                                    <!-- show this class ct_active_like when user will like  -->
-                                                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg">
-                                                        <path
-                                                            d="M8.00745 3.43164C4.84976 3.43164 2.28906 5.96603 2.28906 9.09285C2.28906 11.6169 3.28978 17.6075 13.1403 23.6633C13.3169 23.7701 13.5194 23.8265 13.7258 23.8265C13.9323 23.8265 14.1347 23.7701 14.3114 23.6633C24.1631 17.6075 25.1626 11.6169 25.1626 9.09285C25.1626 5.96603 22.6019 3.43164 19.4442 3.43164C16.2865 3.43164 13.7258 6.86268 13.7258 6.86268C13.7258 6.86268 11.1651 3.43164 8.00745 3.43164Z"
-                                                            stroke="#58003F" stroke-width="1.90613"
-                                                            stroke-linecap="round" stroke-linejoin="round"></path>
-                                                    </svg>
-
-                                                    <p class="mb-0 ct_fw_500">12.5 K</p>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <div
-                                                    class="ct_comment_bnt d-flex align-items-center gap-2 ct_cursor_pointer">
-                                                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg">
-                                                        <path
-                                                            d="M4.91842 19.1001C3.60758 16.9498 3.13052 14.3935 3.57755 11.9152C4.02458 9.43686 5.36468 7.20839 7.34418 5.65159C9.32369 4.0948 11.8052 3.31772 14.3191 3.46744C16.833 3.61715 19.2048 4.68328 20.9855 6.46401C22.7663 8.24475 23.8324 10.6165 23.9821 13.1304C24.1318 15.6443 23.3547 18.1258 21.7979 20.1053C20.2411 22.0848 18.0127 23.4249 15.5343 23.872C13.056 24.319 10.4997 23.842 8.34945 22.5311L3.43163 24.0179L4.91842 19.1001Z"
-                                                            stroke="#58003F" stroke-width="1.90613"
-                                                            stroke-linecap="round" stroke-linejoin="round"></path>
-                                                    </svg>
-
-                                                    <p class="mb-0 ct_fw_500">657</p>
-                                                </div>
-                                            </li>
-                                            <li class="ct_book_mark_icon ct_cursor_pointer">
-                                                <!-- add this class ct_book_mark_icon_active when user will book marked  -->
-                                                <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M14.868 8.06354V4.57532C14.868 4.272 14.9884 3.9811 15.2029 3.76662C15.4174 3.55213 15.7083 3.43164 16.0116 3.43164C16.3117 3.4329 16.5992 3.55202 16.8122 3.76331L24.818 11.7691C24.9251 11.8754 25.0102 12.0019 25.0683 12.1412C25.1264 12.2806 25.1562 12.4301 25.1562 12.5811C25.1562 12.732 25.1264 12.8815 25.0683 13.0209C25.0102 13.1603 24.9251 13.2868 24.818 13.3931L16.8122 21.3988C16.6517 21.5562 16.4483 21.6628 16.2275 21.7052C16.0067 21.7476 15.7783 21.7241 15.5709 21.6374C15.3634 21.5508 15.1861 21.4049 15.0611 21.2181C14.9361 21.0312 14.8689 20.8116 14.868 20.5868V17.0414H13.8958C12.0889 17.0145 10.2978 17.381 8.64672 18.1157C6.99568 18.8504 5.52429 19.9356 4.33468 21.2959C4.19132 21.4868 3.99183 21.628 3.76417 21.6998C3.53652 21.7715 3.29211 21.7703 3.0652 21.6962C2.83428 21.6183 2.6343 21.4686 2.4944 21.269C2.35451 21.0695 2.28201 20.8305 2.2875 20.5868C2.2875 10.1565 11.5284 8.37233 14.868 8.06354ZM13.8958 14.7312C14.6607 14.7297 15.4249 14.7794 16.1832 14.8799C16.4539 14.9209 16.701 15.0578 16.8794 15.2656C17.0578 15.4734 17.1557 15.7382 17.1553 16.0121V17.8305L22.3934 12.5811L17.1553 7.33158V9.15003C17.1553 9.45335 17.0348 9.74425 16.8203 9.95873C16.6059 10.1732 16.315 10.2937 16.0116 10.2937C14.9709 10.2937 6.7364 10.5224 4.95227 17.6476C7.5419 15.7383 10.6785 14.7155 13.8958 14.7312Z"
-                                                        fill="#58003F"></path>
-                                                </svg>
-                                            </li>
-                                        </ul>
-
-
-                                    </div>
-
-
-                                </div>
-                                <div class="ct_post_feed_img" data-bs-toggle="modal"
-                                    data-bs-target="#ct_post_full_view_modal">
-                                    <img src="/img/listed_img_20.jpg" alt="">
-                                    <div class="ct_post_feed_likhe_over ct_like_comment_div">
-
-                                        <ul>
-                                            <li>
-                                                <div
-                                                    class="ct_like_btn d-flex align-items-center gap-2 ct_cursor_pointer active">
-                                                    <!-- show this class ct_active_like when user will like  -->
-                                                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg">
-                                                        <path
-                                                            d="M8.00745 3.43164C4.84976 3.43164 2.28906 5.96603 2.28906 9.09285C2.28906 11.6169 3.28978 17.6075 13.1403 23.6633C13.3169 23.7701 13.5194 23.8265 13.7258 23.8265C13.9323 23.8265 14.1347 23.7701 14.3114 23.6633C24.1631 17.6075 25.1626 11.6169 25.1626 9.09285C25.1626 5.96603 22.6019 3.43164 19.4442 3.43164C16.2865 3.43164 13.7258 6.86268 13.7258 6.86268C13.7258 6.86268 11.1651 3.43164 8.00745 3.43164Z"
-                                                            stroke="#58003F" stroke-width="1.90613"
-                                                            stroke-linecap="round" stroke-linejoin="round"></path>
-                                                    </svg>
-
-                                                    <p class="mb-0 ct_fw_500">12.5 K</p>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <div
-                                                    class="ct_comment_bnt d-flex align-items-center gap-2 ct_cursor_pointer">
-                                                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg">
-                                                        <path
-                                                            d="M4.91842 19.1001C3.60758 16.9498 3.13052 14.3935 3.57755 11.9152C4.02458 9.43686 5.36468 7.20839 7.34418 5.65159C9.32369 4.0948 11.8052 3.31772 14.3191 3.46744C16.833 3.61715 19.2048 4.68328 20.9855 6.46401C22.7663 8.24475 23.8324 10.6165 23.9821 13.1304C24.1318 15.6443 23.3547 18.1258 21.7979 20.1053C20.2411 22.0848 18.0127 23.4249 15.5343 23.872C13.056 24.319 10.4997 23.842 8.34945 22.5311L3.43163 24.0179L4.91842 19.1001Z"
-                                                            stroke="#58003F" stroke-width="1.90613"
-                                                            stroke-linecap="round" stroke-linejoin="round"></path>
-                                                    </svg>
-
-                                                    <p class="mb-0 ct_fw_500">657</p>
-                                                </div>
-                                            </li>
-                                            <li class="ct_book_mark_icon ct_cursor_pointer">
-                                                <!-- add this class ct_book_mark_icon_active when user will book marked  -->
-                                                <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M14.868 8.06354V4.57532C14.868 4.272 14.9884 3.9811 15.2029 3.76662C15.4174 3.55213 15.7083 3.43164 16.0116 3.43164C16.3117 3.4329 16.5992 3.55202 16.8122 3.76331L24.818 11.7691C24.9251 11.8754 25.0102 12.0019 25.0683 12.1412C25.1264 12.2806 25.1562 12.4301 25.1562 12.5811C25.1562 12.732 25.1264 12.8815 25.0683 13.0209C25.0102 13.1603 24.9251 13.2868 24.818 13.3931L16.8122 21.3988C16.6517 21.5562 16.4483 21.6628 16.2275 21.7052C16.0067 21.7476 15.7783 21.7241 15.5709 21.6374C15.3634 21.5508 15.1861 21.4049 15.0611 21.2181C14.9361 21.0312 14.8689 20.8116 14.868 20.5868V17.0414H13.8958C12.0889 17.0145 10.2978 17.381 8.64672 18.1157C6.99568 18.8504 5.52429 19.9356 4.33468 21.2959C4.19132 21.4868 3.99183 21.628 3.76417 21.6998C3.53652 21.7715 3.29211 21.7703 3.0652 21.6962C2.83428 21.6183 2.6343 21.4686 2.4944 21.269C2.35451 21.0695 2.28201 20.8305 2.2875 20.5868C2.2875 10.1565 11.5284 8.37233 14.868 8.06354ZM13.8958 14.7312C14.6607 14.7297 15.4249 14.7794 16.1832 14.8799C16.4539 14.9209 16.701 15.0578 16.8794 15.2656C17.0578 15.4734 17.1557 15.7382 17.1553 16.0121V17.8305L22.3934 12.5811L17.1553 7.33158V9.15003C17.1553 9.45335 17.0348 9.74425 16.8203 9.95873C16.6059 10.1732 16.315 10.2937 16.0116 10.2937C14.9709 10.2937 6.7364 10.5224 4.95227 17.6476C7.5419 15.7383 10.6785 14.7155 13.8958 14.7312Z"
-                                                        fill="#58003F"></path>
-                                                </svg>
-                                            </li>
-                                        </ul>
-
-
-                                    </div>
-
-
-                                </div>
-                                <div class="ct_post_feed_img" data-bs-toggle="modal"
-                                    data-bs-target="#ct_post_full_view_modal">
-                                    <img src="/img/listed_img_14.png" alt="">
-                                    <div class="ct_post_feed_likhe_over ct_like_comment_div">
-
-                                        <ul>
-                                            <li>
-                                                <div
-                                                    class="ct_like_btn d-flex align-items-center gap-2 ct_cursor_pointer active">
-                                                    <!-- show this class ct_active_like when user will like  -->
-                                                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg">
-                                                        <path
-                                                            d="M8.00745 3.43164C4.84976 3.43164 2.28906 5.96603 2.28906 9.09285C2.28906 11.6169 3.28978 17.6075 13.1403 23.6633C13.3169 23.7701 13.5194 23.8265 13.7258 23.8265C13.9323 23.8265 14.1347 23.7701 14.3114 23.6633C24.1631 17.6075 25.1626 11.6169 25.1626 9.09285C25.1626 5.96603 22.6019 3.43164 19.4442 3.43164C16.2865 3.43164 13.7258 6.86268 13.7258 6.86268C13.7258 6.86268 11.1651 3.43164 8.00745 3.43164Z"
-                                                            stroke="#58003F" stroke-width="1.90613"
-                                                            stroke-linecap="round" stroke-linejoin="round"></path>
-                                                    </svg>
-
-                                                    <p class="mb-0 ct_fw_500">12.5 K</p>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <div
-                                                    class="ct_comment_bnt d-flex align-items-center gap-2 ct_cursor_pointer">
-                                                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg">
-                                                        <path
-                                                            d="M4.91842 19.1001C3.60758 16.9498 3.13052 14.3935 3.57755 11.9152C4.02458 9.43686 5.36468 7.20839 7.34418 5.65159C9.32369 4.0948 11.8052 3.31772 14.3191 3.46744C16.833 3.61715 19.2048 4.68328 20.9855 6.46401C22.7663 8.24475 23.8324 10.6165 23.9821 13.1304C24.1318 15.6443 23.3547 18.1258 21.7979 20.1053C20.2411 22.0848 18.0127 23.4249 15.5343 23.872C13.056 24.319 10.4997 23.842 8.34945 22.5311L3.43163 24.0179L4.91842 19.1001Z"
-                                                            stroke="#58003F" stroke-width="1.90613"
-                                                            stroke-linecap="round" stroke-linejoin="round"></path>
-                                                    </svg>
-
-                                                    <p class="mb-0 ct_fw_500">657</p>
-                                                </div>
-                                            </li>
-                                            <li class="ct_book_mark_icon ct_cursor_pointer">
-                                                <!-- add this class ct_book_mark_icon_active when user will book marked  -->
-                                                <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M14.868 8.06354V4.57532C14.868 4.272 14.9884 3.9811 15.2029 3.76662C15.4174 3.55213 15.7083 3.43164 16.0116 3.43164C16.3117 3.4329 16.5992 3.55202 16.8122 3.76331L24.818 11.7691C24.9251 11.8754 25.0102 12.0019 25.0683 12.1412C25.1264 12.2806 25.1562 12.4301 25.1562 12.5811C25.1562 12.732 25.1264 12.8815 25.0683 13.0209C25.0102 13.1603 24.9251 13.2868 24.818 13.3931L16.8122 21.3988C16.6517 21.5562 16.4483 21.6628 16.2275 21.7052C16.0067 21.7476 15.7783 21.7241 15.5709 21.6374C15.3634 21.5508 15.1861 21.4049 15.0611 21.2181C14.9361 21.0312 14.8689 20.8116 14.868 20.5868V17.0414H13.8958C12.0889 17.0145 10.2978 17.381 8.64672 18.1157C6.99568 18.8504 5.52429 19.9356 4.33468 21.2959C4.19132 21.4868 3.99183 21.628 3.76417 21.6998C3.53652 21.7715 3.29211 21.7703 3.0652 21.6962C2.83428 21.6183 2.6343 21.4686 2.4944 21.269C2.35451 21.0695 2.28201 20.8305 2.2875 20.5868C2.2875 10.1565 11.5284 8.37233 14.868 8.06354ZM13.8958 14.7312C14.6607 14.7297 15.4249 14.7794 16.1832 14.8799C16.4539 14.9209 16.701 15.0578 16.8794 15.2656C17.0578 15.4734 17.1557 15.7382 17.1553 16.0121V17.8305L22.3934 12.5811L17.1553 7.33158V9.15003C17.1553 9.45335 17.0348 9.74425 16.8203 9.95873C16.6059 10.1732 16.315 10.2937 16.0116 10.2937C14.9709 10.2937 6.7364 10.5224 4.95227 17.6476C7.5419 15.7383 10.6785 14.7155 13.8958 14.7312Z"
-                                                        fill="#58003F"></path>
-                                                </svg>
-                                            </li>
-                                        </ul>
-
-
-                                    </div>
-
-
-                                </div>
-                                <div class="ct_post_feed_img" data-bs-toggle="modal"
-                                    data-bs-target="#ct_post_full_view_modal">
-                                    <img src="/img/profile_3.jpg" alt="">
-                                    <div class="ct_post_feed_likhe_over ct_like_comment_div">
-
-                                        <ul>
-                                            <li>
-                                                <div
-                                                    class="ct_like_btn d-flex align-items-center gap-2 ct_cursor_pointer active">
-                                                    <!-- show this class ct_active_like when user will like  -->
-                                                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg">
-                                                        <path
-                                                            d="M8.00745 3.43164C4.84976 3.43164 2.28906 5.96603 2.28906 9.09285C2.28906 11.6169 3.28978 17.6075 13.1403 23.6633C13.3169 23.7701 13.5194 23.8265 13.7258 23.8265C13.9323 23.8265 14.1347 23.7701 14.3114 23.6633C24.1631 17.6075 25.1626 11.6169 25.1626 9.09285C25.1626 5.96603 22.6019 3.43164 19.4442 3.43164C16.2865 3.43164 13.7258 6.86268 13.7258 6.86268C13.7258 6.86268 11.1651 3.43164 8.00745 3.43164Z"
-                                                            stroke="#58003F" stroke-width="1.90613"
-                                                            stroke-linecap="round" stroke-linejoin="round"></path>
-                                                    </svg>
-
-                                                    <p class="mb-0 ct_fw_500">12.5 K</p>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <div
-                                                    class="ct_comment_bnt d-flex align-items-center gap-2 ct_cursor_pointer">
-                                                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg">
-                                                        <path
-                                                            d="M4.91842 19.1001C3.60758 16.9498 3.13052 14.3935 3.57755 11.9152C4.02458 9.43686 5.36468 7.20839 7.34418 5.65159C9.32369 4.0948 11.8052 3.31772 14.3191 3.46744C16.833 3.61715 19.2048 4.68328 20.9855 6.46401C22.7663 8.24475 23.8324 10.6165 23.9821 13.1304C24.1318 15.6443 23.3547 18.1258 21.7979 20.1053C20.2411 22.0848 18.0127 23.4249 15.5343 23.872C13.056 24.319 10.4997 23.842 8.34945 22.5311L3.43163 24.0179L4.91842 19.1001Z"
-                                                            stroke="#58003F" stroke-width="1.90613"
-                                                            stroke-linecap="round" stroke-linejoin="round"></path>
-                                                    </svg>
-
-                                                    <p class="mb-0 ct_fw_500">657</p>
-                                                </div>
-                                            </li>
-                                            <li class="ct_book_mark_icon ct_cursor_pointer">
-                                                <!-- add this class ct_book_mark_icon_active when user will book marked  -->
-                                                <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M14.868 8.06354V4.57532C14.868 4.272 14.9884 3.9811 15.2029 3.76662C15.4174 3.55213 15.7083 3.43164 16.0116 3.43164C16.3117 3.4329 16.5992 3.55202 16.8122 3.76331L24.818 11.7691C24.9251 11.8754 25.0102 12.0019 25.0683 12.1412C25.1264 12.2806 25.1562 12.4301 25.1562 12.5811C25.1562 12.732 25.1264 12.8815 25.0683 13.0209C25.0102 13.1603 24.9251 13.2868 24.818 13.3931L16.8122 21.3988C16.6517 21.5562 16.4483 21.6628 16.2275 21.7052C16.0067 21.7476 15.7783 21.7241 15.5709 21.6374C15.3634 21.5508 15.1861 21.4049 15.0611 21.2181C14.9361 21.0312 14.8689 20.8116 14.868 20.5868V17.0414H13.8958C12.0889 17.0145 10.2978 17.381 8.64672 18.1157C6.99568 18.8504 5.52429 19.9356 4.33468 21.2959C4.19132 21.4868 3.99183 21.628 3.76417 21.6998C3.53652 21.7715 3.29211 21.7703 3.0652 21.6962C2.83428 21.6183 2.6343 21.4686 2.4944 21.269C2.35451 21.0695 2.28201 20.8305 2.2875 20.5868C2.2875 10.1565 11.5284 8.37233 14.868 8.06354ZM13.8958 14.7312C14.6607 14.7297 15.4249 14.7794 16.1832 14.8799C16.4539 14.9209 16.701 15.0578 16.8794 15.2656C17.0578 15.4734 17.1557 15.7382 17.1553 16.0121V17.8305L22.3934 12.5811L17.1553 7.33158V9.15003C17.1553 9.45335 17.0348 9.74425 16.8203 9.95873C16.6059 10.1732 16.315 10.2937 16.0116 10.2937C14.9709 10.2937 6.7364 10.5224 4.95227 17.6476C7.5419 15.7383 10.6785 14.7155 13.8958 14.7312Z"
-                                                        fill="#58003F"></path>
-                                                </svg>
-                                            </li>
-                                        </ul>
-
-
-                                    </div>
-
-
-                                </div>
-                                <div class="ct_post_feed_img" data-bs-toggle="modal"
-                                    data-bs-target="#ct_post_full_view_modal">
-                                    <img src="/img/listed_img_20.jpg" alt="">
-                                    <div class="ct_post_feed_likhe_over ct_like_comment_div">
-
-                                        <ul>
-                                            <li>
-                                                <div
-                                                    class="ct_like_btn d-flex align-items-center gap-2 ct_cursor_pointer active">
-                                                    <!-- show this class ct_active_like when user will like  -->
-                                                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg">
-                                                        <path
-                                                            d="M8.00745 3.43164C4.84976 3.43164 2.28906 5.96603 2.28906 9.09285C2.28906 11.6169 3.28978 17.6075 13.1403 23.6633C13.3169 23.7701 13.5194 23.8265 13.7258 23.8265C13.9323 23.8265 14.1347 23.7701 14.3114 23.6633C24.1631 17.6075 25.1626 11.6169 25.1626 9.09285C25.1626 5.96603 22.6019 3.43164 19.4442 3.43164C16.2865 3.43164 13.7258 6.86268 13.7258 6.86268C13.7258 6.86268 11.1651 3.43164 8.00745 3.43164Z"
-                                                            stroke="#58003F" stroke-width="1.90613"
-                                                            stroke-linecap="round" stroke-linejoin="round"></path>
-                                                    </svg>
-
-                                                    <p class="mb-0 ct_fw_500">12.5 K</p>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <div
-                                                    class="ct_comment_bnt d-flex align-items-center gap-2 ct_cursor_pointer">
-                                                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg">
-                                                        <path
-                                                            d="M4.91842 19.1001C3.60758 16.9498 3.13052 14.3935 3.57755 11.9152C4.02458 9.43686 5.36468 7.20839 7.34418 5.65159C9.32369 4.0948 11.8052 3.31772 14.3191 3.46744C16.833 3.61715 19.2048 4.68328 20.9855 6.46401C22.7663 8.24475 23.8324 10.6165 23.9821 13.1304C24.1318 15.6443 23.3547 18.1258 21.7979 20.1053C20.2411 22.0848 18.0127 23.4249 15.5343 23.872C13.056 24.319 10.4997 23.842 8.34945 22.5311L3.43163 24.0179L4.91842 19.1001Z"
-                                                            stroke="#58003F" stroke-width="1.90613"
-                                                            stroke-linecap="round" stroke-linejoin="round"></path>
-                                                    </svg>
-
-                                                    <p class="mb-0 ct_fw_500">657</p>
-                                                </div>
-                                            </li>
-                                            <li class="ct_book_mark_icon ct_cursor_pointer">
-                                                <!-- add this class ct_book_mark_icon_active when user will book marked  -->
-                                                <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M14.868 8.06354V4.57532C14.868 4.272 14.9884 3.9811 15.2029 3.76662C15.4174 3.55213 15.7083 3.43164 16.0116 3.43164C16.3117 3.4329 16.5992 3.55202 16.8122 3.76331L24.818 11.7691C24.9251 11.8754 25.0102 12.0019 25.0683 12.1412C25.1264 12.2806 25.1562 12.4301 25.1562 12.5811C25.1562 12.732 25.1264 12.8815 25.0683 13.0209C25.0102 13.1603 24.9251 13.2868 24.818 13.3931L16.8122 21.3988C16.6517 21.5562 16.4483 21.6628 16.2275 21.7052C16.0067 21.7476 15.7783 21.7241 15.5709 21.6374C15.3634 21.5508 15.1861 21.4049 15.0611 21.2181C14.9361 21.0312 14.8689 20.8116 14.868 20.5868V17.0414H13.8958C12.0889 17.0145 10.2978 17.381 8.64672 18.1157C6.99568 18.8504 5.52429 19.9356 4.33468 21.2959C4.19132 21.4868 3.99183 21.628 3.76417 21.6998C3.53652 21.7715 3.29211 21.7703 3.0652 21.6962C2.83428 21.6183 2.6343 21.4686 2.4944 21.269C2.35451 21.0695 2.28201 20.8305 2.2875 20.5868C2.2875 10.1565 11.5284 8.37233 14.868 8.06354ZM13.8958 14.7312C14.6607 14.7297 15.4249 14.7794 16.1832 14.8799C16.4539 14.9209 16.701 15.0578 16.8794 15.2656C17.0578 15.4734 17.1557 15.7382 17.1553 16.0121V17.8305L22.3934 12.5811L17.1553 7.33158V9.15003C17.1553 9.45335 17.0348 9.74425 16.8203 9.95873C16.6059 10.1732 16.315 10.2937 16.0116 10.2937C14.9709 10.2937 6.7364 10.5224 4.95227 17.6476C7.5419 15.7383 10.6785 14.7155 13.8958 14.7312Z"
-                                                        fill="#58003F"></path>
-                                                </svg>
-                                            </li>
-                                        </ul>
-
-
-                                    </div>
-
-
-                                </div>
-                                <div class="ct_post_feed_img" data-bs-toggle="modal"
-                                    data-bs-target="#ct_post_full_view_modal">
-                                    <img src="/img/listed_img_14.png" alt="">
-                                    <div class="ct_post_feed_likhe_over ct_like_comment_div">
-
-                                        <ul>
-                                            <li>
-                                                <div
-                                                    class="ct_like_btn d-flex align-items-center gap-2 ct_cursor_pointer active">
-                                                    <!-- show this class ct_active_like when user will like  -->
-                                                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg">
-                                                        <path
-                                                            d="M8.00745 3.43164C4.84976 3.43164 2.28906 5.96603 2.28906 9.09285C2.28906 11.6169 3.28978 17.6075 13.1403 23.6633C13.3169 23.7701 13.5194 23.8265 13.7258 23.8265C13.9323 23.8265 14.1347 23.7701 14.3114 23.6633C24.1631 17.6075 25.1626 11.6169 25.1626 9.09285C25.1626 5.96603 22.6019 3.43164 19.4442 3.43164C16.2865 3.43164 13.7258 6.86268 13.7258 6.86268C13.7258 6.86268 11.1651 3.43164 8.00745 3.43164Z"
-                                                            stroke="#58003F" stroke-width="1.90613"
-                                                            stroke-linecap="round" stroke-linejoin="round"></path>
-                                                    </svg>
-
-                                                    <p class="mb-0 ct_fw_500">12.5 K</p>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <div
-                                                    class="ct_comment_bnt d-flex align-items-center gap-2 ct_cursor_pointer">
-                                                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg">
-                                                        <path
-                                                            d="M4.91842 19.1001C3.60758 16.9498 3.13052 14.3935 3.57755 11.9152C4.02458 9.43686 5.36468 7.20839 7.34418 5.65159C9.32369 4.0948 11.8052 3.31772 14.3191 3.46744C16.833 3.61715 19.2048 4.68328 20.9855 6.46401C22.7663 8.24475 23.8324 10.6165 23.9821 13.1304C24.1318 15.6443 23.3547 18.1258 21.7979 20.1053C20.2411 22.0848 18.0127 23.4249 15.5343 23.872C13.056 24.319 10.4997 23.842 8.34945 22.5311L3.43163 24.0179L4.91842 19.1001Z"
-                                                            stroke="#58003F" stroke-width="1.90613"
-                                                            stroke-linecap="round" stroke-linejoin="round"></path>
-                                                    </svg>
-
-                                                    <p class="mb-0 ct_fw_500">657</p>
-                                                </div>
-                                            </li>
-                                            <li class="ct_book_mark_icon ct_cursor_pointer">
-                                                <!-- add this class ct_book_mark_icon_active when user will book marked  -->
-                                                <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M14.868 8.06354V4.57532C14.868 4.272 14.9884 3.9811 15.2029 3.76662C15.4174 3.55213 15.7083 3.43164 16.0116 3.43164C16.3117 3.4329 16.5992 3.55202 16.8122 3.76331L24.818 11.7691C24.9251 11.8754 25.0102 12.0019 25.0683 12.1412C25.1264 12.2806 25.1562 12.4301 25.1562 12.5811C25.1562 12.732 25.1264 12.8815 25.0683 13.0209C25.0102 13.1603 24.9251 13.2868 24.818 13.3931L16.8122 21.3988C16.6517 21.5562 16.4483 21.6628 16.2275 21.7052C16.0067 21.7476 15.7783 21.7241 15.5709 21.6374C15.3634 21.5508 15.1861 21.4049 15.0611 21.2181C14.9361 21.0312 14.8689 20.8116 14.868 20.5868V17.0414H13.8958C12.0889 17.0145 10.2978 17.381 8.64672 18.1157C6.99568 18.8504 5.52429 19.9356 4.33468 21.2959C4.19132 21.4868 3.99183 21.628 3.76417 21.6998C3.53652 21.7715 3.29211 21.7703 3.0652 21.6962C2.83428 21.6183 2.6343 21.4686 2.4944 21.269C2.35451 21.0695 2.28201 20.8305 2.2875 20.5868C2.2875 10.1565 11.5284 8.37233 14.868 8.06354ZM13.8958 14.7312C14.6607 14.7297 15.4249 14.7794 16.1832 14.8799C16.4539 14.9209 16.701 15.0578 16.8794 15.2656C17.0578 15.4734 17.1557 15.7382 17.1553 16.0121V17.8305L22.3934 12.5811L17.1553 7.33158V9.15003C17.1553 9.45335 17.0348 9.74425 16.8203 9.95873C16.6059 10.1732 16.315 10.2937 16.0116 10.2937C14.9709 10.2937 6.7364 10.5224 4.95227 17.6476C7.5419 15.7383 10.6785 14.7155 13.8958 14.7312Z"
-                                                        fill="#58003F"></path>
-                                                </svg>
-                                            </li>
-                                        </ul>
-
-
-                                    </div>
-
-
-                                </div>
-                                <div class="ct_post_feed_img" data-bs-toggle="modal"
-                                    data-bs-target="#ct_post_full_view_modal">
-                                    <img src="/img/profile_3.jpg" alt="">
-                                    <div class="ct_post_feed_likhe_over ct_like_comment_div">
-
-                                        <ul>
-                                            <li>
-                                                <div
-                                                    class="ct_like_btn d-flex align-items-center gap-2 ct_cursor_pointer active">
-                                                    <!-- show this class ct_active_like when user will like  -->
-                                                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg">
-                                                        <path
-                                                            d="M8.00745 3.43164C4.84976 3.43164 2.28906 5.96603 2.28906 9.09285C2.28906 11.6169 3.28978 17.6075 13.1403 23.6633C13.3169 23.7701 13.5194 23.8265 13.7258 23.8265C13.9323 23.8265 14.1347 23.7701 14.3114 23.6633C24.1631 17.6075 25.1626 11.6169 25.1626 9.09285C25.1626 5.96603 22.6019 3.43164 19.4442 3.43164C16.2865 3.43164 13.7258 6.86268 13.7258 6.86268C13.7258 6.86268 11.1651 3.43164 8.00745 3.43164Z"
-                                                            stroke="#58003F" stroke-width="1.90613"
-                                                            stroke-linecap="round" stroke-linejoin="round"></path>
-                                                    </svg>
-
-                                                    <p class="mb-0 ct_fw_500">12.5 K</p>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <div
-                                                    class="ct_comment_bnt d-flex align-items-center gap-2 ct_cursor_pointer">
-                                                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg">
-                                                        <path
-                                                            d="M4.91842 19.1001C3.60758 16.9498 3.13052 14.3935 3.57755 11.9152C4.02458 9.43686 5.36468 7.20839 7.34418 5.65159C9.32369 4.0948 11.8052 3.31772 14.3191 3.46744C16.833 3.61715 19.2048 4.68328 20.9855 6.46401C22.7663 8.24475 23.8324 10.6165 23.9821 13.1304C24.1318 15.6443 23.3547 18.1258 21.7979 20.1053C20.2411 22.0848 18.0127 23.4249 15.5343 23.872C13.056 24.319 10.4997 23.842 8.34945 22.5311L3.43163 24.0179L4.91842 19.1001Z"
-                                                            stroke="#58003F" stroke-width="1.90613"
-                                                            stroke-linecap="round" stroke-linejoin="round"></path>
-                                                    </svg>
-
-                                                    <p class="mb-0 ct_fw_500">657</p>
-                                                </div>
-                                            </li>
-                                            <li class="ct_book_mark_icon ct_cursor_pointer">
-                                                <!-- add this class ct_book_mark_icon_active when user will book marked  -->
-                                                <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M14.868 8.06354V4.57532C14.868 4.272 14.9884 3.9811 15.2029 3.76662C15.4174 3.55213 15.7083 3.43164 16.0116 3.43164C16.3117 3.4329 16.5992 3.55202 16.8122 3.76331L24.818 11.7691C24.9251 11.8754 25.0102 12.0019 25.0683 12.1412C25.1264 12.2806 25.1562 12.4301 25.1562 12.5811C25.1562 12.732 25.1264 12.8815 25.0683 13.0209C25.0102 13.1603 24.9251 13.2868 24.818 13.3931L16.8122 21.3988C16.6517 21.5562 16.4483 21.6628 16.2275 21.7052C16.0067 21.7476 15.7783 21.7241 15.5709 21.6374C15.3634 21.5508 15.1861 21.4049 15.0611 21.2181C14.9361 21.0312 14.8689 20.8116 14.868 20.5868V17.0414H13.8958C12.0889 17.0145 10.2978 17.381 8.64672 18.1157C6.99568 18.8504 5.52429 19.9356 4.33468 21.2959C4.19132 21.4868 3.99183 21.628 3.76417 21.6998C3.53652 21.7715 3.29211 21.7703 3.0652 21.6962C2.83428 21.6183 2.6343 21.4686 2.4944 21.269C2.35451 21.0695 2.28201 20.8305 2.2875 20.5868C2.2875 10.1565 11.5284 8.37233 14.868 8.06354ZM13.8958 14.7312C14.6607 14.7297 15.4249 14.7794 16.1832 14.8799C16.4539 14.9209 16.701 15.0578 16.8794 15.2656C17.0578 15.4734 17.1557 15.7382 17.1553 16.0121V17.8305L22.3934 12.5811L17.1553 7.33158V9.15003C17.1553 9.45335 17.0348 9.74425 16.8203 9.95873C16.6059 10.1732 16.315 10.2937 16.0116 10.2937C14.9709 10.2937 6.7364 10.5224 4.95227 17.6476C7.5419 15.7383 10.6785 14.7155 13.8958 14.7312Z"
-                                                        fill="#58003F"></path>
-                                                </svg>
-                                            </li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="tab-pane fade px-md-5" id="pills-Feed" role="tabpanel"
-                            aria-labelledby="pills-Feed-tab">
-                            <a routerLink="/main/store-detail" class="ct_adorn_card d-block text-dark">
-                                <img src="/img/clothing_bg_2345.jpg" alt="" class="ct_img_h_400">
-                                <figcaption class="text-center">
-                                    <h4 class="ct_fs_22 mb-1 ct_fw_600 text-white">Clothing</h4>
-                                    <h6 class="text-white ct_fs_14 mb-0"><i>by Priya Sharma</i></h6>
-                                    <div class="ct_white_bg ct_light_white_bg text-center p-3 ct_mt_20">
-                                        <img src="/img/Adorn_logo_2.png" alt="" class="ct_img_w_69 ct_object_contain">
-                                    </div>
-                                </figcaption>
-                            </a>
-                        </div>
+                    <div class="ct_w_100_575">
+                        <button class="ct_bringle_btn ct_white_nowrap ct_w_100_575"
+                            (click)="createChatRoom(data?.user_id)">Message</button>
                     </div>
                 </div>
 
-                <!-- when user profile is provate then show this div -->
-                <div class="d-flex align-items-center gap-2 justify-content-center py-4 d-none">
-                    <svg width="19" height="20" viewBox="0 0 19 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M5.25 7.75V5.75C5.25 2.989 6.489 0.75 9.25 0.75C12.011 0.75 13.25 2.989 13.25 5.75V7.75M0.75 15.55V10.95C0.75 9.83 0.75 9.27 0.968 8.843C1.15957 8.46632 1.46554 8.16 1.842 7.968C2.27 7.751 2.83 7.751 3.95 7.751H14.55C15.67 7.751 16.23 7.751 16.658 7.968C17.0343 8.15974 17.3403 8.46569 17.532 8.842C17.75 9.27 17.75 9.83 17.75 10.95V15.55C17.75 16.67 17.75 17.23 17.532 17.658C17.3403 18.0343 17.0343 18.3403 16.658 18.532C16.23 18.75 15.67 18.75 14.55 18.75H3.95C2.83 18.75 2.27 18.75 1.842 18.532C1.46569 18.3403 1.15974 18.0343 0.968 17.658C0.75 17.231 0.75 16.671 0.75 15.55Z"
-                            stroke="#58003F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                    This account is private.
+                } @else {
+                <div class="ct_w_100_575">
+                    <button class="ct_bringle_btn ct_white_nowrap ct_w_100_575"
+                        (click)="toggleFollowCoach(data?.user_id)">Follow</button>
                 </div>
+                }
+                }
+
             </div>
         </div>
-    </div>
-
-    <!-- Modal -->
-    <div class="modal fade ct_upload_story_modal modal-xl" id="ct_following_modal" tabindex="-1"
-        aria-labelledby="ct_following_modalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content ct_gradient_bg">
-                <div class="modal-header border-0" style="background: transparent">
-                    <!-- <h1 class="modal-title ct_fs_20 ct_fw_600 ct_bringle_text text-center" id="ct_story_view_modalLabel">Upload Story</h1> -->
-                    <button type="button" class="btn-close ct_close_btn" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
-                </div>
-                <div class="modal-body pb-4 px-4">
-                    <h4 class="mb-4 ct_fs_32 ct_fw_600 text-center ct_bringle_text">Followers</h4>
-                    <hr>
-                    <div class="ct_following_scroll ct_custom_scroll px-3">
-                        <ul class="ct_member_user_list">
-                            <li>
-                                <div class="d-flex align-items-center gap-3">
-                                    <img src="/img/user_1.png" alt="" class="ct_img_62 ct_white_border_1">
-                                    <div>
-                                        <h5 class="ct_fs_14 ct_fw_600 mb-0">
-                                            Shreya Sharma
-                                        </h5>
-                                    </div>
-                                </div>
-                                <div class="ct_w_100_575">
-                                    <button
-                                        class="ct_bringle_btn px-5 ct_h_40 ct_btn_w_164 ct_w_100_575">Follow</button>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="d-flex align-items-center gap-3">
-                                    <img src="/img/user_1.png" alt="" class="ct_img_62 ct_white_border_1">
-                                    <div>
-                                        <h5 class="ct_fs_14 ct_fw_600 mb-0">
-                                            Shreya Sharma
-                                        </h5>
-                                    </div>
-                                </div>
-                                <div class="ct_w_100_575">
-                                    <button
-                                        class=" px-5 ct_white_btn ct_h_40 ct_btn_w_164 ct_w_100_575">Following</button>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="d-flex align-items-center gap-3">
-                                    <img src="/img/user_1.png" alt="" class="ct_img_62 ct_white_border_1">
-                                    <div>
-                                        <h5 class="ct_fs_14 ct_fw_600 mb-0">
-                                            Shreya Sharma
-                                        </h5>
-                                    </div>
-                                </div>
-                                <div class="ct_w_100_575">
-                                    <button
-                                        class="ct_bringle_btn px-5 ct_h_40 ct_btn_w_164 ct_w_100_575">Follow</button>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="d-flex align-items-center gap-3">
-                                    <img src="/img/user_1.png" alt="" class="ct_img_62 ct_white_border_1">
-                                    <div>
-                                        <h5 class="ct_fs_14 ct_fw_600 mb-0">
-                                            Shreya Sharma
-                                        </h5>
-                                    </div>
-                                </div>
-                                <div class="ct_w_100_575">
-                                    <button
-                                        class=" px-5 ct_white_btn ct_h_40 ct_btn_w_164 ct_w_100_575">Following</button>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="d-flex align-items-center gap-3">
-                                    <img src="/img/user_1.png" alt="" class="ct_img_62 ct_white_border_1">
-                                    <div>
-                                        <h5 class="ct_fs_14 ct_fw_600 mb-0">
-                                            Shreya Sharma
-                                        </h5>
-                                    </div>
-                                </div>
-                                <div class="ct_w_100_575">
-                                    <button
-                                        class="ct_bringle_btn px-5 ct_h_40 ct_btn_w_164 ct_w_100_575">Follow</button>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="d-flex align-items-center gap-3">
-                                    <img src="/img/user_1.png" alt="" class="ct_img_62 ct_white_border_1">
-                                    <div>
-                                        <h5 class="ct_fs_14 ct_fw_600 mb-0">
-                                            Shreya Sharma
-                                        </h5>
-                                    </div>
-                                </div>
-                                <div class="ct_w_100_575">
-                                    <button
-                                        class=" px-5 ct_white_btn ct_h_40 ct_btn_w_164 ct_w_100_575">Following</button>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- follower modal E -->
 
 
-    <!-- follower S -->
-    <!-- Modal -->
-    <div class="modal fade ct_upload_story_modal modal-xl" id="ct_follower_modal" tabindex="-1"
-        aria-labelledby="ct_follower_modalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content ct_gradient_bg">
-                <div class="modal-header border-0" style="background: transparent">
-                    <!-- <h1 class="modal-title ct_fs_20 ct_fw_600 ct_bringle_text text-center" id="ct_story_view_modalLabel">Upload Story</h1> -->
-                    <button type="button" class="btn-close ct_close_btn" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
-                </div>
-                <div class="modal-body pb-4 px-4">
-                    <h4 class="mb-4 ct_fs_32 ct_fw_600 text-center ct_bringle_text">Following</h4>
-                    <hr>
-                    <div class="ct_following_scroll ct_custom_scroll px-3">
-                        <ul class="ct_member_user_list">
-                            <li>
-                                <div class="d-flex align-items-center gap-3">
-                                    <img src="/img/user_1.png" alt="" class="ct_img_62 ct_white_border_1">
-                                    <div>
-                                        <h5 class="ct_fs_14 ct_fw_600 mb-0">
-                                            Shreya Sharma
-                                        </h5>
-                                    </div>
-                                </div>
-                                <div class="ct_w_100_575">
-                                    <button
-                                        class=" px-5 ct_white_btn ct_h_40 ct_btn_w_164 ct_w_100_575">Following</button>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="d-flex align-items-center gap-3">
-                                    <img src="/img/user_1.png" alt="" class="ct_img_62 ct_white_border_1">
-                                    <div>
-                                        <h5 class="ct_fs_14 ct_fw_600 mb-0">
-                                            Shreya Sharma
-                                        </h5>
-                                    </div>
-                                </div>
-                                <div class="ct_w_100_575">
-                                    <button
-                                        class=" px-5 ct_white_btn ct_h_40 ct_btn_w_164 ct_w_100_575">Following</button>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="d-flex align-items-center gap-3">
-                                    <img src="/img/user_1.png" alt="" class="ct_img_62 ct_white_border_1">
-                                    <div>
-                                        <h5 class="ct_fs_14 ct_fw_600 mb-0">
-                                            Shreya Sharma
-                                        </h5>
-                                    </div>
-                                </div>
-                                <div class="ct_w_100_575">
-                                    <button
-                                        class=" px-5 ct_white_btn ct_h_40 ct_btn_w_164 ct_w_100_575">Following</button>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="d-flex align-items-center gap-3">
-                                    <img src="/img/user_1.png" alt="" class="ct_img_62 ct_white_border_1">
-                                    <div>
-                                        <h5 class="ct_fs_14 ct_fw_600 mb-0">
-                                            Shreya Sharma
-                                        </h5>
-                                    </div>
-                                </div>
-                                <div class="ct_w_100_575">
-                                    <button
-                                        class=" px-5 ct_white_btn ct_h_40 ct_btn_w_164 ct_w_100_575">Following</button>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="d-flex align-items-center gap-3">
-                                    <img src="/img/user_1.png" alt="" class="ct_img_62 ct_white_border_1">
-                                    <div>
-                                        <h5 class="ct_fs_14 ct_fw_600 mb-0">
-                                            Shreya Sharma
-                                        </h5>
-                                    </div>
-                                </div>
-                                <div class="ct_w_100_575">
-                                    <button
-                                        class=" px-5 ct_white_btn ct_h_40 ct_btn_w_164 ct_w_100_575">Following</button>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="d-flex align-items-center gap-3">
-                                    <img src="/img/user_1.png" alt="" class="ct_img_62 ct_white_border_1">
-                                    <div>
-                                        <h5 class="ct_fs_14 ct_fw_600 mb-0">
-                                            Shreya Sharma
-                                        </h5>
-                                    </div>
-                                </div>
-                                <div class="ct_w_100_575">
-                                    <button
-                                        class=" px-5 ct_white_btn ct_h_40 ct_btn_w_164 ct_w_100_575">Following</button>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- follower modal E -->
+        <div class="ct_white_bg ct_light_white_bg ct_mt_30">
+            <ul class="nav nav-pills mb-3 ct_custom_tabs w-100 justify-content-around" id="pills-tab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="pills-About-tab" data-bs-toggle="pill"
+                        data-bs-target="#pills-About" type="button" role="tab" aria-controls="pills-About"
+                        aria-selected="true">
+                        <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M10.55 1.25H4.00556C3.27474 1.25 2.57385 1.54032 2.05708 2.05708C1.54032 2.57385 1.25 3.27474 1.25 4.00556V10.55C1.25 10.9119 1.32127 11.2702 1.45975 11.6045C1.59823 11.9388 1.80121 12.2426 2.05708 12.4985C2.31296 12.7543 2.61673 12.9573 2.95105 13.0958C3.28537 13.2343 3.64369 13.3056 4.00556 13.3056H10.55C10.9119 13.3056 11.2702 13.2343 11.6045 13.0958C11.9388 12.9573 12.2426 12.7543 12.4985 12.4985C12.7543 12.2426 12.9573 11.9388 13.0958 11.6045C13.2343 11.2702 13.3056 10.9119 13.3056 10.55V4.00556C13.3056 3.27474 13.0152 2.57385 12.4985 2.05708C11.9817 1.54032 11.2808 1.25 10.55 1.25ZM29.4944 1.25H22.95C22.2192 1.25 21.5183 1.54032 21.0015 2.05708C20.4848 2.57385 20.1944 3.27474 20.1944 4.00556V10.55C20.1944 11.2808 20.4848 11.9817 21.0015 12.4985C21.5183 13.0152 22.2192 13.3056 22.95 13.3056H29.4944C30.2253 13.3056 30.9261 13.0152 31.4429 12.4985C31.9597 11.9817 32.25 11.2808 32.25 10.55V4.00556C32.25 3.27474 31.9597 2.57385 31.4429 2.05708C30.9261 1.54032 30.2253 1.25 29.4944 1.25ZM10.55 20.1944H4.00556C3.27474 20.1944 2.57385 20.4848 2.05708 21.0015C1.54032 21.5183 1.25 22.2192 1.25 22.95V29.4944C1.25 30.2253 1.54032 30.9261 2.05708 31.4429C2.57385 31.9597 3.27474 32.25 4.00556 32.25H10.55C11.2808 32.25 11.9817 31.9597 12.4985 31.4429C13.0152 30.9261 13.3056 30.2253 13.3056 29.4944V22.95C13.3056 22.2192 13.0152 21.5183 12.4985 21.0015C11.9817 20.4848 11.2808 20.1944 10.55 20.1944ZM29.4944 20.1944H22.95C22.2192 20.1944 21.5183 20.4848 21.0015 21.0015C20.4848 21.5183 20.1944 22.2192 20.1944 22.95V29.4944C20.1944 30.2253 20.4848 30.9261 21.0015 31.4429C21.5183 31.9597 22.2192 32.25 22.95 32.25H29.4944C30.2253 32.25 30.9261 31.9597 31.4429 31.4429C31.9597 30.9261 32.25 30.2253 32.25 29.4944V22.95C32.25 22.2192 31.9597 21.5183 31.4429 21.0015C30.9261 20.4848 30.2253 20.1944 29.4944 20.1944Z"
+                                stroke="#A8ADB0" stroke-width="2.5" stroke-miterlimit="10" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="pills-Feed-tab" data-bs-toggle="pill" data-bs-target="#pills-Feed"
+                        type="button" role="tab" aria-controls="pills-Feed" aria-selected="false" tabindex="-1">
+                        <svg width="37" height="34" viewBox="0 0 37 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M2.94922 13.5557V29.0557C2.94922 29.9692 3.31211 30.8453 3.95807 31.4913C4.60403 32.1372 5.48014 32.5001 6.39366 32.5001H30.5048C31.4183 32.5001 32.2944 32.1372 32.9404 31.4913C33.5863 30.8453 33.9492 29.9692 33.9492 29.0557V13.5557"
+                                stroke="#A8ADB0" stroke-opacity="0.6" stroke-width="3" />
+                            <path
+                                d="M23.3314 32.4999V22.1666C23.3314 21.2531 22.9685 20.377 22.3225 19.731C21.6766 19.0851 20.8005 18.7222 19.8869 18.7222H16.4425C15.529 18.7222 14.6529 19.0851 14.0069 19.731C13.3609 20.377 12.998 21.2531 12.998 22.1666V32.4999"
+                                stroke="#A8ADB0" stroke-opacity="0.6" stroke-width="3" stroke-miterlimit="16" />
+                            <path
+                                d="M35.3595 12.4602L32.4421 2.24917C32.3803 2.03328 32.2499 1.84339 32.0706 1.70821C31.8913 1.57304 31.6729 1.49995 31.4484 1.5H24.4785L25.2966 11.3236C25.3092 11.4814 25.3592 11.6341 25.4425 11.7688C25.5257 11.9036 25.6398 12.0166 25.7753 12.0986C26.447 12.4998 27.7593 13.2404 28.7841 13.5556C30.5338 14.0946 33.0896 13.9 34.5466 13.7209C34.6883 13.7026 34.8242 13.6536 34.945 13.5773C35.0657 13.501 35.1684 13.3993 35.2458 13.2793C35.3232 13.1593 35.3735 13.0238 35.3931 12.8823C35.4128 12.7409 35.4013 12.5968 35.3595 12.4602Z"
+                                stroke="#A8ADB0" stroke-opacity="0.6" stroke-width="3" />
+                            <path
+                                d="M21.8931 13.5556C22.8714 13.2542 24.1114 12.567 24.8037 12.1571C24.9648 12.0607 25.0955 11.9209 25.1808 11.7537C25.2661 11.5865 25.3025 11.3986 25.2859 11.2116L24.4765 1.5H12.4209L11.6115 11.2116C11.5946 11.3989 11.6308 11.5871 11.7161 11.7547C11.8014 11.9223 11.9323 12.0623 12.0937 12.1588C12.786 12.567 14.026 13.2542 15.0043 13.5556C17.5755 14.3478 19.3219 14.3478 21.8931 13.5556Z"
+                                stroke="#A8ADB0" stroke-opacity="0.6" stroke-width="3" />
+                            <path
+                                d="M4.45936 2.24917L1.54191 12.4619C1.50073 12.5983 1.48973 12.742 1.50965 12.8831C1.52958 13.0241 1.57996 13.1591 1.65731 13.2787C1.73465 13.3984 1.8371 13.4997 1.95755 13.5758C2.078 13.6518 2.21355 13.7008 2.3548 13.7192C3.81008 13.9 6.36758 14.0929 8.11736 13.5556C9.14208 13.2404 10.4561 12.4998 11.1261 12.1003C11.2618 12.0181 11.3761 11.9048 11.4593 11.7698C11.5426 11.6347 11.5925 11.4817 11.6049 11.3236L12.4229 1.5H5.45308C5.22854 1.49995 5.01009 1.57304 4.83079 1.70821C4.6515 1.84339 4.52111 2.03328 4.45936 2.24917Z"
+                                stroke="#A8ADB0" stroke-opacity="0.6" stroke-width="3" />
+                        </svg>
+                    </button>
+                </li>
+            </ul>
 
-    <div class="modal fade modal-xl" id="ct_post_full_view_modal" tabindex="-1"
-        aria-labelledby="ct_post_full_view_modalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header border-0 pb-0">
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class=" ">
-                        <div class="d-flex align-items-center gap-2">
-                            <img src="/img/user_1.png" alt="" class="ct_img_44 ct_white_border_1 ">
-                            <div>
-                                <h5 class="ct_fs_14 ct_fw_600 mb-1">Shreya Sharma</h5>
-                                <div class="d-flex align-items-center gap-3">
-                                    <p class="mb-0 ct_fs_12 ct_text_4B5563">
-                                        July 26 2018, 01:03pm
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
+            <div class="tab-content ct_mt_55" id="pills-tabContent">
+                <div class="tab-pane fade active show px-md-5" id="pills-About" role="tabpanel"
+                    aria-labelledby="pills-About-tab">
+                    <div class="ct_grid_3">
+                        <div class="ct_post_feed_img" data-bs-toggle="modal" data-bs-target="#ct_post_full_view_modal"
+                            *ngFor="let item of feedData" (click)="getPostId(item.post_id)">
+                            <!-- ✅ IMAGE TYPE -->
+                            @if(item?.media_type == 'IMAGE'){
+                            <img *ngFor="let img of item?.images" [src]="img" alt="Feed Image" />
+                            }
 
-                        <p class="ct_fs_13 mb-0 ct_line_height_22 mt-3">
-                            <span>Yesterday with&nbsp;Karen Miller&nbsp;and&nbsp;Marvin Stemperd&nbsp;at
-                                the&nbsp;#Rock'n'Rolla&nbsp;concert in LA. Was totally fantastic!
-                                People were really excited about this one!</span>
-                        </p>
+                            <!-- ✅ VIDEO TYPE -->
+                            @if(item.media_type == 'VIDEO'){
+                            <video controls [poster]="item?.thumbnail">
+                                <source [src]="item?.video" type="video/mp4" />
+                                Your browser does not support the video tag.
+                            </video>
+                            }
+                            <div class="ct_post_feed_likhe_over ct_like_comment_div">
+                                <ul>
+                                    <li>
+                                        <div
+                                            class="ct_like_btn d-flex align-items-center gap-2 ct_cursor_pointer active">
+                                            <!-- show this class ct_active_like when user will like  -->
+                                            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M8.00745 3.43164C4.84976 3.43164 2.28906 5.96603 2.28906 9.09285C2.28906 11.6169 3.28978 17.6075 13.1403 23.6633C13.3169 23.7701 13.5194 23.8265 13.7258 23.8265C13.9323 23.8265 14.1347 23.7701 14.3114 23.6633C24.1631 17.6075 25.1626 11.6169 25.1626 9.09285C25.1626 5.96603 22.6019 3.43164 19.4442 3.43164C16.2865 3.43164 13.7258 6.86268 13.7258 6.86268C13.7258 6.86268 11.1651 3.43164 8.00745 3.43164Z"
+                                                    stroke="#58003F" stroke-width="1.90613" stroke-linecap="round"
+                                                    stroke-linejoin="round"></path>
+                                            </svg>
+                                            <p class="mb-0 ct_fw_500">{{ item?.total_likes }}</p>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="ct_comment_bnt d-flex align-items-center gap-2 ct_cursor_pointer">
+                                            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M4.91842 19.1001C3.60758 16.9498 3.13052 14.3935 3.57755 11.9152C4.02458 9.43686 5.36468 7.20839 7.34418 5.65159C9.32369 4.0948 11.8052 3.31772 14.3191 3.46744C16.833 3.61715 19.2048 4.68328 20.9855 6.46401C22.7663 8.24475 23.8324 10.6165 23.9821 13.1304C24.1318 15.6443 23.3547 18.1258 21.7979 20.1053C20.2411 22.0848 18.0127 23.4249 15.5343 23.872C13.056 24.319 10.4997 23.842 8.34945 22.5311L3.43163 24.0179L4.91842 19.1001Z"
+                                                    stroke="#58003F" stroke-width="1.90613" stroke-linecap="round"
+                                                    stroke-linejoin="round"></path>
+                                            </svg>
 
-                        <div class="ct_feed_img ct_mt_22">
-                            <img src="/img/feed_img.png" alt="" class="ct_object_contain">
-                        </div>
-
-                        <div class="ct_like_comment_div">
-                            <ul>
-                                <li>
-                                    <div class="ct_like_btn d-flex align-items-center gap-2 ct_cursor_pointer">
-                                        <!-- show this class ct_active_like when user will like  -->
+                                            <p class="mb-0 ct_fw_500">{{item?.total_comments}}</p>
+                                        </div>
+                                    </li>
+                                    <li class="ct_book_mark_icon ct_cursor_pointer">
+                                        <!-- add this class ct_book_mark_icon_active when user will book marked  -->
                                         <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
                                             xmlns="http://www.w3.org/2000/svg">
                                             <path
-                                                d="M8.00745 3.43164C4.84976 3.43164 2.28906 5.96603 2.28906 9.09285C2.28906 11.6169 3.28978 17.6075 13.1403 23.6633C13.3169 23.7701 13.5194 23.8265 13.7258 23.8265C13.9323 23.8265 14.1347 23.7701 14.3114 23.6633C24.1631 17.6075 25.1626 11.6169 25.1626 9.09285C25.1626 5.96603 22.6019 3.43164 19.4442 3.43164C16.2865 3.43164 13.7258 6.86268 13.7258 6.86268C13.7258 6.86268 11.1651 3.43164 8.00745 3.43164Z"
-                                                stroke="#58003F" stroke-width="1.90613" stroke-linecap="round"
-                                                stroke-linejoin="round"></path>
+                                                d="M14.868 8.06354V4.57532C14.868 4.272 14.9884 3.9811 15.2029 3.76662C15.4174 3.55213 15.7083 3.43164 16.0116 3.43164C16.3117 3.4329 16.5992 3.55202 16.8122 3.76331L24.818 11.7691C24.9251 11.8754 25.0102 12.0019 25.0683 12.1412C25.1264 12.2806 25.1562 12.4301 25.1562 12.5811C25.1562 12.732 25.1264 12.8815 25.0683 13.0209C25.0102 13.1603 24.9251 13.2868 24.818 13.3931L16.8122 21.3988C16.6517 21.5562 16.4483 21.6628 16.2275 21.7052C16.0067 21.7476 15.7783 21.7241 15.5709 21.6374C15.3634 21.5508 15.1861 21.4049 15.0611 21.2181C14.9361 21.0312 14.8689 20.8116 14.868 20.5868V17.0414H13.8958C12.0889 17.0145 10.2978 17.381 8.64672 18.1157C6.99568 18.8504 5.52429 19.9356 4.33468 21.2959C4.19132 21.4868 3.99183 21.628 3.76417 21.6998C3.53652 21.7715 3.29211 21.7703 3.0652 21.6962C2.83428 21.6183 2.6343 21.4686 2.4944 21.269C2.35451 21.0695 2.28201 20.8305 2.2875 20.5868C2.2875 10.1565 11.5284 8.37233 14.868 8.06354ZM13.8958 14.7312C14.6607 14.7297 15.4249 14.7794 16.1832 14.8799C16.4539 14.9209 16.701 15.0578 16.8794 15.2656C17.0578 15.4734 17.1557 15.7382 17.1553 16.0121V17.8305L22.3934 12.5811L17.1553 7.33158V9.15003C17.1553 9.45335 17.0348 9.74425 16.8203 9.95873C16.6059 10.1732 16.315 10.2937 16.0116 10.2937C14.9709 10.2937 6.7364 10.5224 4.95227 17.6476C7.5419 15.7383 10.6785 14.7155 13.8958 14.7312Z"
+                                                fill="#58003F"></path>
                                         </svg>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade px-md-5" id="pills-Feed" role="tabpanel" aria-labelledby="pills-Feed-tab">
+                    <a routerLink="/main/store-detail" class="ct_adorn_card d-block text-dark">
+                        <img src="/img/clothing_bg_2345.jpg" alt="" class="ct_img_h_400">
+                        <figcaption class="text-center">
+                            <h4 class="ct_fs_22 mb-1 ct_fw_600 text-white">Clothing</h4>
+                            <h6 class="text-white ct_fs_14 mb-0"><i>by Priya Sharma</i></h6>
+                            <div class="ct_white_bg ct_light_white_bg text-center p-3 ct_mt_20">
+                                <img src="/img/Adorn_logo_2.png" alt="" class="ct_img_w_69 ct_object_contain">
+                            </div>
+                        </figcaption>
+                    </a>
+                </div>
+            </div>
+        </div>
 
-                                        <p class="mb-0 ct_fw_500">12.5 K</p>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="ct_comment_bnt d-flex align-items-center gap-2 ct_cursor_pointer">
-                                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
-                                            xmlns="http://www.w3.org/2000/svg">
-                                            <path
-                                                d="M4.91842 19.1001C3.60758 16.9498 3.13052 14.3935 3.57755 11.9152C4.02458 9.43686 5.36468 7.20839 7.34418 5.65159C9.32369 4.0948 11.8052 3.31772 14.3191 3.46744C16.833 3.61715 19.2048 4.68328 20.9855 6.46401C22.7663 8.24475 23.8324 10.6165 23.9821 13.1304C24.1318 15.6443 23.3547 18.1258 21.7979 20.1053C20.2411 22.0848 18.0127 23.4249 15.5343 23.872C13.056 24.319 10.4997 23.842 8.34945 22.5311L3.43163 24.0179L4.91842 19.1001Z"
-                                                stroke="#58003F" stroke-width="1.90613" stroke-linecap="round"
-                                                stroke-linejoin="round"></path>
-                                        </svg>
+        <!-- when user profile is provate then show this div -->
+        <div class="d-flex align-items-center gap-2 justify-content-center py-4 d-none">
+            <svg width="19" height="20" viewBox="0 0 19 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M5.25 7.75V5.75C5.25 2.989 6.489 0.75 9.25 0.75C12.011 0.75 13.25 2.989 13.25 5.75V7.75M0.75 15.55V10.95C0.75 9.83 0.75 9.27 0.968 8.843C1.15957 8.46632 1.46554 8.16 1.842 7.968C2.27 7.751 2.83 7.751 3.95 7.751H14.55C15.67 7.751 16.23 7.751 16.658 7.968C17.0343 8.15974 17.3403 8.46569 17.532 8.842C17.75 9.27 17.75 9.83 17.75 10.95V15.55C17.75 16.67 17.75 17.23 17.532 17.658C17.3403 18.0343 17.0343 18.3403 16.658 18.532C16.23 18.75 15.67 18.75 14.55 18.75H3.95C2.83 18.75 2.27 18.75 1.842 18.532C1.46569 18.3403 1.15974 18.0343 0.968 17.658C0.75 17.231 0.75 16.671 0.75 15.55Z"
+                    stroke="#58003F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            This account is private.
+        </div>
+    </div>
+</div>
 
-                                        <p class="mb-0 ct_fw_500">657</p>
+
+<!-- Modal -->
+<div class="modal fade ct_upload_story_modal modal-xl" id="ct_following_modal" tabindex="-1"
+    aria-labelledby="ct_following_modalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content ct_gradient_bg">
+            <div class="modal-header border-0" style="background: transparent">
+                <button type="button" class="btn-close ct_close_btn" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body pb-4 px-4">
+                <h4 class="mb-4 ct_fs_32 ct_fw_600 text-center ct_bringle_text">Following</h4>
+                <hr>
+                <div class="ct_following_scroll ct_custom_scroll px-3">
+                    <ul class="ct_member_user_list" *ngFor="let item of following">
+                        <li>
+                            <div class="d-flex align-items-center gap-3">
+                                <img [src]="item?.profile_image ? item?.profile_image : '/img/np_pro.png'" alt=""
+                                    class="ct_img_62 ct_white_border_1">
+                                <div>
+                                    <h5 class="ct_fs_14 ct_fw_600 mb-0">
+                                        {{item?.full_name}}
+                                    </h5>
+                                </div>
+                            </div>
+                            @if(singleUserId){
+                            <div class="ct_w_100_575">
+                                @if(item?.isFollowing){
+                                <button class=" ct_white_btn px-5 ct_h_40 ct_btn_w_164 ct_w_100_575"
+                                    (click)="toggleFollowCoach(item?.user_id)"
+                                    [ngClass]="{'ct_active_follow': item?.isFollowingBack}">
+                                    <div class="d-flex align-items-center justify-content-center">
+                                        <div class="spinner-border me-2" role="status"
+                                            *ngIf="btnLoader && item.user_id == followId">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                        <span
+                                            *ngIf="btnLoader && item.user_id != followId || !btnLoader">Unfollow</span>
                                     </div>
-                                </li>
-                                <li class="ct_book_mark_icon ct_cursor_pointer">
-                                    <!-- add this class ct_book_mark_icon_active when user will book marked  -->
+                                </button>
+                                } @else {
+                                <button class=" ct_white_btn px-5 ct_h_40 ct_btn_w_164 ct_w_100_575"
+                                    (click)="toggleFollowCoach(item?.user_id)"
+                                    [ngClass]="{'ct_active_follow': item?.isFollowingBack}">
+                                    <div class="d-flex align-items-center justify-content-center">
+                                        <div class="spinner-border me-2" role="status"
+                                            *ngIf="btnLoader && item.user_id == followId">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                        <span *ngIf="btnLoader && item.user_id != followId || !btnLoader">Follow</span>
+                                    </div>
+                                </button>
+                                }
+                            </div>
+                            } @else {
+                            <div class="ct_w_100_575">
+                                <button class=" ct_white_btn px-5 ct_h_40 ct_btn_w_164 ct_w_100_575"
+                                    (click)="toggleFollowCoach(item?.user_id)"
+                                    [ngClass]="{'ct_active_follow': item?.isFollowingBack}">
+                                    <div class="d-flex align-items-center justify-content-center">
+                                        <div class="spinner-border me-2" role="status"
+                                            *ngIf="btnLoader && item.user_id == followId">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                        <span
+                                            *ngIf="btnLoader && item.user_id != followId || !btnLoader">Unfollow</span>
+                                    </div>
+                                </button>
+                            </div>
+                            }
+                        </li>
+                    </ul>
+                    <div *ngIf="following?.length == 0">
+                        <p class="text-center mb-0">No following found</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- follower modal E -->
+
+<!-- follower S -->
+<!-- Modal -->
+<div class="modal fade ct_upload_story_modal modal-xl" id="ct_follower_modal" tabindex="-1"
+    aria-labelledby="ct_follower_modalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content ct_gradient_bg">
+            <div class="modal-header border-0" style="background: transparent">
+                <button type="button" class="btn-close ct_close_btn" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body pb-4 px-4">
+                <h4 class="mb-4 ct_fs_32 ct_fw_600 text-center ct_bringle_text">Followers</h4>
+                <hr>
+                <div class="ct_following_scroll ct_custom_scroll px-3">
+                    <ul class="ct_member_user_list">
+                        <li *ngFor="let item of followers">
+                            <div class="d-flex align-items-center gap-3">
+                                <img [src]="item?.profile_image ? item?.profile_image : '/img/np_pro.png'" alt=""
+                                    class="ct_img_62 ct_white_border_1">
+                                <div>
+                                    <h5 class="ct_fs_14 ct_fw_600 mb-0">
+                                        {{item?.full_name}}
+                                    </h5>
+                                </div>
+                            </div>
+
+                            <!-- <div class="ct_w_100_575">
+                                    @if(item.isFollowingBack == 0){
+                                    <button class="ct_bringle_btn px-5 ct_h_40 ct_btn_w_164 ct_w_100_575"
+                                        (click)="toggleFollowCoach(item?.user_id)"
+                                        [ngClass]="{'ct_active_follow': item?.isFollowingBack}">
+                                        <div class="d-flex align-items-center">
+                                            <div class="spinner-border me-2" role="status"
+                                                *ngIf="btnLoader && item.user_id == followId">
+                                                <span class="visually-hidden">Loading...</span>
+                                            </div>
+                                            <span *ngIf="btnLoader && item.user_id != followId || !btnLoader">Follow
+                                                </span>
+                                        </div>
+                                    </button>
+                                    }
+                                    @if(item.isFollowingBack == 1){
+                                    <button class="ct_bringle_btn px-5 ct_white_btn ct_h_40 ct_btn_w_164 ct_w_100_575"
+                                        (click)="toggleFollowCoach(item?.user_id)"
+                                        [ngClass]="{'ct_active_follow': item?.isFollowingBack}">
+                                        <div class="d-flex align-items-center">
+                                            <div class="spinner-border me-2" role="status"
+                                                *ngIf="btnLoader && item.user_id == followId">
+                                                <span class="visually-hidden">Loading...</span>
+                                            </div>
+                                            <span
+                                                *ngIf="btnLoader && item.user_id != followId || !btnLoader">Following</span>
+                                        </div>
+                                    </button>
+                                    }
+
+                                </div> -->
+
+                            @if(!singleUserId){
+                            <div class="ct_w_100_575">
+                                @if(item.isFollowingBack == 0){
+                                <button class="ct_bringle_btn px-5 ct_h_40 ct_btn_w_164 ct_w_100_575"
+                                    (click)="toggleFollowCoach(item?.user_id)"
+                                    [ngClass]="{'ct_active_follow': item?.isFollowingBack}">
+                                    <div class="d-flex align-items-center">
+                                        <div class="spinner-border me-2" role="status"
+                                            *ngIf="btnLoader && item.user_id == followId">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                        <span *ngIf="btnLoader && item.user_id != followId || !btnLoader">Follow
+                                        </span>
+                                    </div>
+                                </button>
+                                }
+                                @if(item.isFollowingBack == 1){
+                                <button class="ct_bringle_btn px-5 ct_white_btn ct_h_40 ct_btn_w_164 ct_w_100_575"
+                                    (click)="toggleFollowCoach(item?.user_id)"
+                                    [ngClass]="{'ct_active_follow': item?.isFollowingBack}">
+                                    <div class="d-flex align-items-center">
+                                        <div class="spinner-border me-2" role="status"
+                                            *ngIf="btnLoader && item.user_id == followId">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                        <span
+                                            *ngIf="btnLoader && item.user_id != followId || !btnLoader">Following</span>
+                                    </div>
+                                </button>
+                                }
+
+                            </div>
+                            } @else {
+                            <div class="ct_w_100_575">
+                                <button class="ct_bringle_btn px-5 ct_h_40 ct_btn_w_164 ct_w_100_575"
+                                    (click)="toggleFollowCoach(item?.user_id)"
+                                    [disabled]="btnLoader && item.user_id == followId" [ngClass]="{
+    'ct_active_follow': item?.isFollowing == 1 || item?.isFollowingBack == 1,
+    'ct_follow_back': item?.isFollowing == 0 && item?.isFollowingBack == 1
+  }">
+                                    <div class="d-flex align-items-center justify-content-center">
+
+                                        <div class="spinner-border me-2" role="status"
+                                            *ngIf="btnLoader && item.user_id == followId">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+
+
+                                        <span class="ct_white_nowrap" *ngIf="!(btnLoader && item.user_id == followId)">
+                                            {{
+                                            item?.isFollowing == 0 && item?.isFollowingBack == 0
+                                            ? 'Follow'
+                                            : item?.isFollowing == 0 && item?.isFollowingBack == 1
+                                            ? 'Follow Back'
+                                            : 'Following'
+                                            }}
+                                        </span>
+                                    </div>
+                                </button>
+                            </div>
+                            }
+                        </li>
+                    </ul>
+                    <div *ngIf="followers?.length == 0">
+                        <p class="text-center mb-0">No followers found</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- follower modal E -->
+
+<div class="modal fade modal-xl" id="ct_post_full_view_modal" tabindex="-1"
+    aria-labelledby="ct_post_full_view_modalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0 pb-0">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class=" ">
+                    <div class="d-flex align-items-center gap-2">
+                        <img [src]="singlePostData?.profile_image ? singlePostData?.profile_image : '/img/np_pro.png'"
+                            alt="" class="ct_img_44 ct_white_border_1  ">
+                        <div>
+                            <h5 class="ct_fs_14 ct_fw_600 mb-1">Shreya Sharma</h5>
+                            <div class="d-flex align-items-center gap-3">
+                                <p class="mb-0 ct_fs_12 ct_text_4B5563">
+                                    {{ singlePostData?.created_at | date:'MMM d y, hh:mma' }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="ct_fs_13 mb-0 ct_line_height_22 mt-3">
+                        <span>{{singlePostData?.caption}}</span>
+                    </p>
+
+                    <div class="ct_feed_img ct_mt_22 text-center">
+                        <!-- <img src="/img/feed_img.png" alt="" class="ct_object_contain"> -->
+                        <!-- ✅ IMAGE TYPE -->
+                        @if(singlePostData?.media_type == 'IMAGE'){
+                        <img *ngFor="let img of singlePostData?.images" [src]="img" alt="Feed Image"
+                            class="ct_object_contain" />
+                        }
+
+                        <!-- ✅ VIDEO TYPE -->
+                        @if(singlePostData?.media_type == 'VIDEO'){
+                        <video controls [poster]="singlePostData?.thumbnail">
+                            <source [src]="singlePostData?.video" type="video/mp4" />
+                            Your browser does not support the video tag.
+                        </video>
+                        }
+                    </div>
+
+                    <div class="ct_like_comment_div">
+                        <ul>
+                            <li>
+                                <div class="ct_like_btn d-flex align-items-center gap-2 ct_cursor_pointer"
+                                    [class.active]="singlePostData?.is_liked" (click)="toggleLike(singlePostData)">
                                     <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
                                         <path
-                                            d="M14.868 8.06354V4.57532C14.868 4.272 14.9884 3.9811 15.2029 3.76662C15.4174 3.55213 15.7083 3.43164 16.0116 3.43164C16.3117 3.4329 16.5992 3.55202 16.8122 3.76331L24.818 11.7691C24.9251 11.8754 25.0102 12.0019 25.0683 12.1412C25.1264 12.2806 25.1562 12.4301 25.1562 12.5811C25.1562 12.732 25.1264 12.8815 25.0683 13.0209C25.0102 13.1603 24.9251 13.2868 24.818 13.3931L16.8122 21.3988C16.6517 21.5562 16.4483 21.6628 16.2275 21.7052C16.0067 21.7476 15.7783 21.7241 15.5709 21.6374C15.3634 21.5508 15.1861 21.4049 15.0611 21.2181C14.9361 21.0312 14.8689 20.8116 14.868 20.5868V17.0414H13.8958C12.0889 17.0145 10.2978 17.381 8.64672 18.1157C6.99568 18.8504 5.52429 19.9356 4.33468 21.2959C4.19132 21.4868 3.99183 21.628 3.76417 21.6998C3.53652 21.7715 3.29211 21.7703 3.0652 21.6962C2.83428 21.6183 2.6343 21.4686 2.4944 21.269C2.35451 21.0695 2.28201 20.8305 2.2875 20.5868C2.2875 10.1565 11.5284 8.37233 14.868 8.06354ZM13.8958 14.7312C14.6607 14.7297 15.4249 14.7794 16.1832 14.8799C16.4539 14.9209 16.701 15.0578 16.8794 15.2656C17.0578 15.4734 17.1557 15.7382 17.1553 16.0121V17.8305L22.3934 12.5811L17.1553 7.33158V9.15003C17.1553 9.45335 17.0348 9.74425 16.8203 9.95873C16.6059 10.1732 16.315 10.2937 16.0116 10.2937C14.9709 10.2937 6.7364 10.5224 4.95227 17.6476C7.5419 15.7383 10.6785 14.7155 13.8958 14.7312Z"
-                                            fill="#58003F"></path>
+                                            d="M8.00745 3.43164C4.84976 3.43164 2.28906 5.96603 2.28906 9.09285C2.28906 11.6169 3.28978 17.6075 13.1403 23.6633C13.3169 23.7701 13.5194 23.8265 13.7258 23.8265C13.9323 23.8265 14.1347 23.7701 14.3114 23.6633C24.1631 17.6075 25.1626 11.6169 25.1626 9.09285C25.1626 5.96603 22.6019 3.43164 19.4442 3.43164C16.2865 3.43164 13.7258 6.86268 13.7258 6.86268C13.7258 6.86268 11.1651 3.43164 8.00745 3.43164Z"
+                                            stroke="#58003F" stroke-width="1.90613" stroke-linecap="round"
+                                            stroke-linejoin="round"></path>
                                     </svg>
-                                </li>
-                            </ul>
-                            <!-- show this div when user click on comment -->
-                            <div class="ct_comment_area_main mt-4 d-none">
-                                <input type="text" class="form-control ct_input w-100" placeholder="Write comment...">
+                                    <p class="mb-0 ct_fw_500">{{ singlePostData?.total_likes }}</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="ct_comment_bnt d-flex align-items-center gap-2 ct_cursor_pointer"
+                                    (click)="toggleCommentBox(singlePostData.post_id)">
+                                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M4.91842 19.1001C3.60758 16.9498 3.13052 14.3935 3.57755 11.9152C4.02458 9.43686 5.36468 7.20839 7.34418 5.65159C9.32369 4.0948 11.8052 3.31772 14.3191 3.46744C16.833 3.61715 19.2048 4.68328 20.9855 6.46401C22.7663 8.24475 23.8324 10.6165 23.9821 13.1304C24.1318 15.6443 23.3547 18.1258 21.7979 20.1053C20.2411 22.0848 18.0127 23.4249 15.5343 23.872C13.056 24.319 10.4997 23.842 8.34945 22.5311L3.43163 24.0179L4.91842 19.1001Z"
+                                            stroke="#58003F" stroke-width="1.90613" stroke-linecap="round"
+                                            stroke-linejoin="round"></path>
+                                    </svg>
+                                    <p class="mb-0 ct_fw_500">{{singlePostData?.total_comments}}</p>
+                                </div>
+                            </li>
+                            <li class="ct_book_mark_icon ct_cursor_pointer">
+                                <!-- add this class ct_book_mark_icon_active when user will book marked  -->
+                                <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M14.868 8.06354V4.57532C14.868 4.272 14.9884 3.9811 15.2029 3.76662C15.4174 3.55213 15.7083 3.43164 16.0116 3.43164C16.3117 3.4329 16.5992 3.55202 16.8122 3.76331L24.818 11.7691C24.9251 11.8754 25.0102 12.0019 25.0683 12.1412C25.1264 12.2806 25.1562 12.4301 25.1562 12.5811C25.1562 12.732 25.1264 12.8815 25.0683 13.0209C25.0102 13.1603 24.9251 13.2868 24.818 13.3931L16.8122 21.3988C16.6517 21.5562 16.4483 21.6628 16.2275 21.7052C16.0067 21.7476 15.7783 21.7241 15.5709 21.6374C15.3634 21.5508 15.1861 21.4049 15.0611 21.2181C14.9361 21.0312 14.8689 20.8116 14.868 20.5868V17.0414H13.8958C12.0889 17.0145 10.2978 17.381 8.64672 18.1157C6.99568 18.8504 5.52429 19.9356 4.33468 21.2959C4.19132 21.4868 3.99183 21.628 3.76417 21.6998C3.53652 21.7715 3.29211 21.7703 3.0652 21.6962C2.83428 21.6183 2.6343 21.4686 2.4944 21.269C2.35451 21.0695 2.28201 20.8305 2.2875 20.5868C2.2875 10.1565 11.5284 8.37233 14.868 8.06354ZM13.8958 14.7312C14.6607 14.7297 15.4249 14.7794 16.1832 14.8799C16.4539 14.9209 16.701 15.0578 16.8794 15.2656C17.0578 15.4734 17.1557 15.7382 17.1553 16.0121V17.8305L22.3934 12.5811L17.1553 7.33158V9.15003C17.1553 9.45335 17.0348 9.74425 16.8203 9.95873C16.6059 10.1732 16.315 10.2937 16.0116 10.2937C14.9709 10.2937 6.7364 10.5224 4.95227 17.6476C7.5419 15.7383 10.6785 14.7155 13.8958 14.7312Z"
+                                        fill="#58003F"></path>
+                                </svg>
+                            </li>
+                        </ul>
+                        <!-- show this div when user click on comment -->
+                        <div class="ct_comment_area_main mt-4" [class.d-none]="!showCmt[singlePostData?.post_id]">
+                            <!-- <input type="text" class="form-control ct_input w-100" placeholder="Write comment..."> -->
+                            <div class="position-relative comment-input">
+                                <input type="text" class="form-control ct_input w-100" placeholder="Write comment..."
+                                    [(ngModel)]="commentText" [ngModelOptions]="{standalone: true}" maxlength="300"
+                                    (keyup.enter)="addComment(singlePostData)" [disabled]="cmtBtnLoader" />
 
-                                <div class="ct_comment_area_scroll">
+                                <i (click)="addComment(singlePostData)" *ngIf="!cmtBtnLoader"
+                                    class="fa-solid fa-paper-plane ct_show_eye" aria-hidden="true">
+                                </i>
+                                <div class="d-flex align-items-center ct_send_msg_plane text-white"
+                                    *ngIf="cmtBtnLoader">
+                                    <div class="spinner-border" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="ct_comment_area_scroll">
+                                <tr *ngIf="postComments?.length == 0">
+                                    <td colspan="8" class="text-center">No coments found</td>
+                                </tr>
+                                <div
+                                    *ngFor="let comments of postComments?.slice(0, commentsToShow[singlePostData?.post_id]); let i = index">
                                     <div class="d-flex justify-content-between gap-2 mt-3">
                                         <div class="d-flex gap-3">
-                                            <img src="/img/user_1.png" alt=""
+                                            <img src="/img/np_pro.png" alt=""
                                                 class="ct_img_40 ct_bor ct_white_border_1">
                                             <div style="flex: 1">
                                                 <div class="d-flex align-items-center gap-2 flex-wrap">
                                                     <h5 class="ct_fs_15 ct_fw_600 mb-0">
-                                                        Bradford Bogisich
+                                                        {{comments?.full_name}}
                                                     </h5>
                                                     <div class="d-flex align-items-center gap-3">
-                                                        <p class="mb-0 ct_fs_12">2 days ago</p>
+                                                        <p class="mb-0 ct_fs_12">{{comments.created_at |
+                                                            date:'d/M/yy, h:mm a'}}</p>
                                                     </div>
                                                 </div>
-                                                <p class="ct_fs_13 mb-0 ct_line_height_22 ct_commented_text mt-3">
-                                                    <span>Design Shot is an invitation to ponder cn
-                                                        design as a living entity. capture of
-                                                        embodying and influencing the flow of thoughts
-                                                        and sensations in</span>
-                                                    <a href="#" class="ct_orange_text">Read more</a>
+                                                <!-- <p class="ct_fs_13 mb-0 ct_line_height_22 ct_commented_text mt-3">
+                                                        <span>Design Shot is an invitation to ponder cn
+                                                            design as a living entity. capture of
+                                                            embodying and influencing the flow of thoughts
+                                                            and sensations in</span>
+                                                        <a href="#" class="ct_orange_text">Read more</a>
+                                                    </p> -->
+
+                                                <p style="word-break: break-all;"
+                                                    class="ct_fs_13 mb-0 ct_line_height_22 ct_commented_text mt-3">
+                                                    <span>
+                                                        {{ comments.isExpanded ? comments.body :
+                                                        (comments.body?.length > shortTextLength ?
+                                                        (comments.body.substring(0, shortTextLength) + '...') :
+                                                        comments.body) }}
+                                                    </span>
+                                                    <a class="ct_orange_text" (click)="toggleCommentText(i)"
+                                                        href="javascript:void(0);"
+                                                        *ngIf="shouldShowReadMore(comments.body)">
+                                                        {{ comments.isExpanded ? 'Read less' : 'Read more' }}
+                                                    </a>
                                                 </p>
 
-                                                <div class="mt-4">
-                                                    <button
-                                                        class="ct_bringle_btn ct_tansparent_btn w-100 ct_white_border_1 ct_border_radius_10">
-                                                        Load more comments
-                                                    </button>
+                                                <div class="mt-2">
+                                                    <!-- Reply button -->
+                                                    <p class="ct_fs_14 ct_fw_600 mb-2 ct_cursor_pointer"
+                                                        (click)="toggleReply(comments.comment_id)">
+                                                        Reply
+                                                    </p>
+
+                                                    <!-- Reply Input Box (toggle) -->
+                                                    <div class="position-relative"
+                                                        *ngIf="replyingTo === comments.comment_id">
+                                                        <input type="text" class="form-control ct_input w-100 pe-5"
+                                                            style="height: 40px;" placeholder="Write comment..."
+                                                            [(ngModel)]="nestCmtText"
+                                                            [ngModelOptions]="{standalone: true}" maxlength="300"
+                                                            (keyup.enter)="addNestedComment(comments)"
+                                                            [disabled]="cmtBtnLoader" />
+
+                                                        <i class="fa-solid fa-paper-plane ct_show_eye"
+                                                            (click)="addNestedComment(comments)" *ngIf="!cmtBtnLoader"
+                                                            aria-hidden="true"></i>
+                                                    </div>
+                                                </div>
+
+                                                <!-- View Replies Toggle -->
+                                                <div class="ct_or_overlay_text mt-2 ct_cursor_pointer"
+                                                    *ngIf="comments?.has_comments"
+                                                    (click)="toggleReplies(comments?.comment_id)">
+                                                    <p class="mb-0 text-center">
+                                                        {{ expandedComments[comments.comment_id] ? 'Hide Replies' :
+                                                        'View More Replies' }}
+                                                    </p>
+                                                </div>
+
+                                                <!-- view nested reply section S -->
+                                                <ul class="mb-0" *ngIf="expandedComments[comments.comment_id]">
+                                                    <!-- Show loader while fetching replies -->
+                                                    <li *ngIf="isLoadingReplies[comments.comment_id]"
+                                                        class="text-center py-2">
+                                                        <span>Loading replies...</span>
+                                                    </li>
+                                                    <li class="mb-2" *ngFor="let reply of replies[comments.comment_id]">
+                                                        <div class="d-flex justify-content-between gap-2 mt-3">
+                                                            <div class="d-flex gap-3">
+                                                                <img [src]="reply?.profile_image ? reply.profile_image : '/img/np_pro.png'"
+                                                                    alt="" class="ct_img_30 ct_bor ct_white_border_1" />
+                                                                <div style="flex: 1">
+                                                                    <div
+                                                                        class="d-flex align-items-center gap-2 flex-wrap">
+                                                                        <h5 class="ct_fs_14 ct_fw_600 mb-0">
+                                                                            {{reply?.full_name}}
+                                                                        </h5>
+                                                                        <div class="d-flex align-items-center gap-3">
+                                                                            <p class="mb-0 ct_fs_12">
+                                                                                {{reply.created_at |
+                                                                                date:'d/M/yy, h:mm a'}}</p>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <p style="word-break: break-all;"
+                                                                        class="ct_fs_13 mb-0 ct_line_height_22 ct_commented_text mt-3">
+                                                                        <span>
+                                                                            {{ reply.isExpanded ? reply.body :
+                                                                            (reply.body?.length > shortTextLength
+                                                                            ?
+                                                                            (reply.body.substring(0,
+                                                                            shortTextLength) + '...') :
+                                                                            reply.body) }}
+                                                                        </span>
+
+                                                                        <a class="ct_orange_text"
+                                                                            (click)="toggleCommentText(i)"
+                                                                            href="javascript:void(0);"
+                                                                            *ngIf="shouldShowReadMore(reply.body)">
+                                                                            {{ reply.isExpanded ? 'Read less' :
+                                                                            'Read more' }}
+                                                                        </a>
+                                                                    </p>
+                                                                </div>
+                                                            </div>
+                                                            <div class="ct_like_btn ct_cursor_pointer"
+                                                                *ngIf="userId == reply.user_id"><i
+                                                                    *ngIf="btnLoaderCmt && reply.comment_id != deleteId || !btnLoaderCmt"
+                                                                    (click)="deleteNestedComment(comments.comment_id, reply.comment_id)"
+                                                                    class="fa-solid fa-trash-can text-danger"></i>
+                                                                <div class="text-white"
+                                                                    *ngIf="btnLoaderCmt && reply.comment_id == deleteId">
+                                                                    <div class="spinner-border" role="status">
+                                                                        <span class="visually-hidden">Loading...</span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                                <!-- view nested reply section E -->
+
+                                                <!-- <div class="mt-4">
+                                                        <button
+                                                            class="ct_bringle_btn ct_tansparent_btn w-100 ct_white_border_1 ct_border_radius_10">
+                                                            Load more comments
+                                                        </button>
+                                                    </div> -->
+                                            </div>
+                                        </div>
+                                        <div class="ct_like_btn ct_cursor_pointer" *ngIf="userId == comments.user_id"><i
+                                                *ngIf="btnLoaderCmt && comments.comment_id != deleteId || !btnLoaderCmt"
+                                                (click)="deleteComment(comments.comment_id, singlePostData)"
+                                                class="fa-solid fa-trash-can text-danger"></i>
+                                            <div class="text-white"
+                                                *ngIf="btnLoaderCmt && comments.comment_id == deleteId">
+                                                <div class="spinner-border" role="status">
+                                                    <span class="visually-hidden">Loading...</span>
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="ct_like_btn">
-                                            <!-- show this class ct_active_like when user will like  -->
-                                            <svg width="21" height="19" viewBox="0 0 21 19" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M9.89087 3.72644L10.5 5.36195L11.1091 3.72644C11.7765 1.93453 13.526 0.65 15.5846 0.65C18.2251 0.65 20.35 2.75864 20.35 5.34124C20.35 9.36765 17.8894 12.6195 15.3175 14.9115C14.0405 16.0496 12.7606 16.9283 11.7989 17.5227C11.3187 17.8195 10.9197 18.0443 10.6423 18.194C10.5905 18.222 10.543 18.2473 10.5 18.27C10.457 18.2473 10.4095 18.222 10.3577 18.194C10.0803 18.0442 9.68127 17.8195 9.20111 17.5227C8.23945 16.9283 6.95952 16.0495 5.68246 14.9114C3.11056 12.6194 0.65 9.36754 0.65 5.34124C0.65 2.75864 2.77494 0.65 5.41536 0.65C7.47396 0.65 9.2235 1.93453 9.89087 3.72644Z"
-                                                    stroke="#58003F" stroke-width="1.3"></path>
-                                            </svg>
-                                        </div>
                                     </div>
+                                </div>
+                                <div class="mt-4" *ngIf="shouldShowLoadMore(singlePostData?.post_id)">
+                                    <button (click)="loadMoreComments(singlePostData?.post_id)"
+                                        class="ct_bringle_btn ct_tansparent_btn w-100 ct_white_border_1 ct_border_radius_10">
+                                        Load more comments
+                                    </button>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-
             </div>
+
         </div>
     </div>
+</div>
+
+<div class="ct_loader_main" *ngIf="loading">
+    <div class="loader"></div>
+</div>

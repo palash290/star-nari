@@ -1,77 +1,98 @@
-<div class="ct_right_content_main">
-    <div class="container-fluid">
-        <div class="row">
-                <app-header></app-header>
-        </div>
-
-        <div class="row mt-4">
-            <div class="col-md-12">
-                <div class="d-flex align-items-center gap-2 justify-content-between ">
-                    <h4 class="ct_fs_32 ct_fw_600 ct_bringle_text mb-0">Kitty Groups</h4>
-                    <div class="form-group">
-                        <select class="form-control ct_input ct_h_50 ct_border_radius_10 ct_select_transparent">
-                            <option>All Groups</option>
-                            <option>Joined Groups</option>
-                        </select>
-
-                    </div>
-                </div>
-
-                <div class="d-flex align-items-center gap-3 justify-content-between  mt-4 ct_flex_col_575">
-                    <div class="ct_search position-relative ct_w_100_575">
-                        <input type="text" class="form-control ct_input ct_input_ps_40 ct_h_50 ct_border_radius_40"
-                            placeholder="Search">
-                        <i class="fa-solid fa-search ct_input_icon_left"></i>
-                    </div>
-                    <div class="ct_w_100_575">
-                        <a routerLink="/main/create-group"
-                            class="ct_bringle_btn ct_border_radius_40 ct_h_50 ct_fw_500 d-block ct_w_100_575">+ Create
-                            Kitty Group</a>
-                    </div>
-                </div>
-
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="d-flex align-items-center gap-2 justify-content-between ">
+            <h4 class="ct_fs_32 ct_fw_600 ct_bringle_text mb-0">Kitty Groups</h4>
+            <div class="form-group">
+                <select class="form-control ct_input ct_h_50 ct_border_radius_10 ct_select_transparent"
+                    (change)="onFilterChangeEvent($event)">
+                    <option value="all">All Groups</option>
+                    <option value="joined">Joined Groups</option>
+                </select>
             </div>
 
         </div>
 
+        <div class="d-flex align-items-center gap-3 justify-content-between  mt-4 ct_flex_col_575">
+            <div class="ct_search position-relative ct_w_100_575">
+                <input type="text" class="form-control ct_input ct_input_ps_40 ct_h_50 ct_border_radius_40"
+                    placeholder="Search" [(ngModel)]="searchText" (input)="filterTable()">
+                <i class="fa-solid fa-search ct_input_icon_left"></i>
+            </div>
+            <!-- <div class="ct_w_100_575">
+                <a routerLink="/main/create-group"
+                    class="ct_bringle_btn ct_border_radius_40 ct_h_50 ct_fw_500 d-block ct_w_100_575">+ Create
+                    Kitty Group</a>
+            </div> -->
+        </div>
+    </div>
+</div>
 
-        <div class="row ct_mt_30">
-            <div class="col-xxl-4 col-xl-6 col-lg-6 col-md-6 mb-4">
-                <figure class="ct_kitty_card">
-                    <div class="ct_kitty_img">
-                        <img src="/img/group_img_1.jpg" alt="">
+<div class="row ct_mt_30">
+    <div *ngIf="filteredData.length == 0">
+        <p colspan="8" class="text-center">No group found</p>
+    </div>
+    <div class="col-xxl-4 col-xl-6 col-lg-6 col-md-6 mb-4"
+        *ngFor="let item of filteredData | paginate: { itemsPerPage: 10, currentPage: p }; let i = index">
+        <figure class="ct_kitty_card">
+            <div class="ct_kitty_img">
+                <img [src]="item.group_photo ? item.group_photo : '/img/empty_doc.png'" alt="">
+            </div>
+            <figcaption>
+                <div class="d-flex align-items-center gap-2 justify-content-between">
+                    <h4 class="ct_fs_18 mb-0 ct_fw_600">{{item.group_name}}</h4>
+                    <div class="d-flex align-items-center gap-1">
+                        <img src="/img/location_black_icon.svg" alt="">
+                        <p class="mb-0 ct_fs_14">{{item.location}}</p>
                     </div>
-                    <figcaption>
-                        <div class="d-flex align-items-center gap-2 justify-content-between">
-                            <h4 class="ct_fs_18 mb-0 ct_fw_600">Sparkle Kitty Club</h4>
-                            <div class="d-flex align-items-center gap-1">
-                                <img src="/img/location_black_icon.svg" alt="">
-                                <p class="mb-0 ct_fs_14">Delhi NCR</p>
+                </div>
 
-                            </div>
-
-                        </div>
-
-                        <div class="mt-3">
-                            <div class="d-flex align-items-center">
-                                <img src="/img/profile_1.jpg" alt="" class="ct_img_30">
+                <div class="mt-3">
+                    <div class="d-flex align-items-center">
+                        <!-- <img src="/img/profile_1.jpg" alt="" class="ct_img_30">
                                 <img src="/img/profile_2.jpg" alt="" class="ct_img_30" style="margin-left: -15px;">
                                 <img src="/img/profile_3.jpg" alt="" class="ct_img_30" style="margin-left: -15px;">
-                                <img src="/img/profile_4.jpg" alt="" class="ct_img_30" style="margin-left: -15px;">
-                                <p class="mb-0 ct_fs_12 ms-2">10 members</p>
+                                <img src="/img/profile_4.jpg" alt="" class="ct_img_30" style="margin-left: -15px;"> -->
+                        <p class="mb-0 ct_fs_12 ms-2">
+                            {{ item.total_members }} {{ item.total_members > 1 ? 'Members' : 'Member' }}
+                        </p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center justify-content-between gap-2">
+                    <h4 class="mb-0">
+                        <span class=" ct_fs_16 ct_bringle_text ct_fw_600">₹{{item.contribution_amount}}</span><span
+                            class="ct_fs_12 ct_text_666">/ Person</span>
+                    </h4>
+                    <div class="d-flex align-items-center gap-3">
+                        @if(item.pending_request != 2){
+                        <a [routerLink]="['/main/view-group']" [queryParams]="{ group_id: item.group_id }"
+                            class="ct_bringle_btn">View</a>
+                        }
+
+                        <a *ngIf="item.pending_request == 1" class="ct_bringle_btn">Pending</a>
+                        <a *ngIf="item.pending_request == 2 || isJoined" class="ct_bringle_btn"
+                            [routerLink]="['/main/joined-kitty-group']" [queryParams]="{ group_id: item.group_id }">View
+                            Details</a>
+                        <button *ngIf="item.pending_request == 0" class="ct_bringle_btn"
+                            (click)="toggleFollowCoach(item?.group_id)">
+                            <div class="d-flex align-items-center justify-content-center">
+                                <div class="spinner-border me-2" role="status"
+                                    *ngIf="btnLoader && item.user_id == followId">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <span *ngIf="btnLoader && item.user_id != followId || !btnLoader">Ask To
+                                    Join</span>
                             </div>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between gap-2">
-                            <h4 class="mb-0">
-                                <span class=" ct_fs_16 ct_bringle_text ct_fw_600">₹1000</span><span
-                                    class="ct_fs_12 ct_text_666">/ Person</span>
-                            </h4>
-                            <a routerLink="/main/view-group" class="ct_bringle_btn">Ask To Join</a>
-                        </div>
-                    </figcaption>
-                </figure>
-            </div>
-            <div class="col-xxl-4 col-xl-6 col-lg-6 col-md-6 mb-4">
+                        </button>
+                    </div>
+                </div>
+            </figcaption>
+        </figure>
+    </div>
+
+    <pagination-controls class="ct_pagination_div" *ngIf="!(data?.length == 0)"
+        (pageChange)="p = $event"></pagination-controls>
+
+    <!-- <div class="col-xxl-4 col-xl-6 col-lg-6 col-md-6 mb-4">
                 <figure class="ct_kitty_card">
                     <div class="ct_kitty_img">
                         <img src="/img/group_img_1.jpg" alt="">
@@ -107,153 +128,5 @@
 
                 </figure>
 
-            </div>
-            <div class="col-xxl-4 col-xl-6 col-lg-6 col-md-6 mb-4">
-                <figure class="ct_kitty_card">
-                    <div class="ct_kitty_img">
-                        <img src="/img/group_img_1.jpg" alt="">
-                    </div>
-                    <figcaption>
-                        <div class="d-flex align-items-center gap-2 justify-content-between">
-                            <h4 class="ct_fs_18 mb-0 ct_fw_600">Sparkle Kitty Club</h4>
-                            <div class="d-flex align-items-center gap-1">
-                                <img src="/img/location_black_icon.svg" alt="">
-                                <p class="mb-0 ct_fs_14">Delhi NCR</p>
-
-                            </div>
-
-                        </div>
-
-                        <div class="mt-3">
-                            <div class="d-flex align-items-center">
-                                <img src="/img/profile_1.jpg" alt="" class="ct_img_30">
-                                <img src="/img/profile_2.jpg" alt="" class="ct_img_30" style="margin-left: -15px;">
-                                <img src="/img/profile_3.jpg" alt="" class="ct_img_30" style="margin-left: -15px;">
-                                <img src="/img/profile_4.jpg" alt="" class="ct_img_30" style="margin-left: -15px;">
-                                <p class="mb-0 ct_fs_12 ms-2">10 members</p>
-                            </div>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between gap-2">
-                            <h4 class="mb-0">
-                                <span class=" ct_fs_16 ct_bringle_text ct_fw_600">₹1000</span><span
-                                    class="ct_fs_12 ct_text_666">/ Person</span>
-                            </h4>
-                            <a routerLink="/main/view-group" class="ct_bringle_btn">Ask To Join</a>
-                        </div>
-                    </figcaption>
-
-                </figure>
-
-            </div>
-            <div class="col-xxl-4 col-xl-6 col-lg-6 col-md-6 mb-4">
-                <figure class="ct_kitty_card">
-                    <div class="ct_kitty_img">
-                        <img src="/img/group_img_1.jpg" alt="">
-                    </div>
-                    <figcaption>
-                        <div class="d-flex align-items-center gap-2 justify-content-between">
-                            <h4 class="ct_fs_18 mb-0 ct_fw_600">Sparkle Kitty Club</h4>
-                            <div class="d-flex align-items-center gap-1">
-                                <img src="/img/location_black_icon.svg" alt="">
-                                <p class="mb-0 ct_fs_14">Delhi NCR</p>
-
-                            </div>
-
-                        </div>
-
-                        <div class="mt-3">
-                            <div class="d-flex align-items-center">
-                                <img src="/img/profile_1.jpg" alt="" class="ct_img_30">
-                                <img src="/img/profile_2.jpg" alt="" class="ct_img_30" style="margin-left: -15px;">
-                                <img src="/img/profile_3.jpg" alt="" class="ct_img_30" style="margin-left: -15px;">
-                                <img src="/img/profile_4.jpg" alt="" class="ct_img_30" style="margin-left: -15px;">
-                                <p class="mb-0 ct_fs_12 ms-2">10 members</p>
-                            </div>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between gap-2">
-                            <h4 class="mb-0">
-                                <span class=" ct_fs_16 ct_bringle_text ct_fw_600">₹1000</span><span
-                                    class="ct_fs_12 ct_text_666">/ Person</span>
-                            </h4>
-                            <a routerLink="/main/view-group" class="ct_bringle_btn">Ask To Join</a>
-                        </div>
-                    </figcaption>
-
-                </figure>
-
-            </div>
-            <div class="col-xxl-4 col-xl-6 col-lg-6 col-md-6 mb-4">
-                <figure class="ct_kitty_card">
-                    <div class="ct_kitty_img">
-                        <img src="/img/group_img_1.jpg" alt="">
-                    </div>
-                    <figcaption>
-                        <div class="d-flex align-items-center gap-2 justify-content-between">
-                            <h4 class="ct_fs_18 mb-0 ct_fw_600">Sparkle Kitty Club</h4>
-                            <div class="d-flex align-items-center gap-1">
-                                <img src="/img/location_black_icon.svg" alt="">
-                                <p class="mb-0 ct_fs_14">Delhi NCR</p>
-
-                            </div>
-
-                        </div>
-
-                        <div class="mt-3">
-                            <div class="d-flex align-items-center">
-                                <img src="/img/profile_1.jpg" alt="" class="ct_img_30">
-                                <img src="/img/profile_2.jpg" alt="" class="ct_img_30" style="margin-left: -15px;">
-                                <img src="/img/profile_3.jpg" alt="" class="ct_img_30" style="margin-left: -15px;">
-                                <img src="/img/profile_4.jpg" alt="" class="ct_img_30" style="margin-left: -15px;">
-                                <p class="mb-0 ct_fs_12 ms-2">10 members</p>
-                            </div>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between gap-2">
-                            <h4 class="mb-0">
-                                <span class=" ct_fs_16 ct_bringle_text ct_fw_600">₹1000</span><span
-                                    class="ct_fs_12 ct_text_666">/ Person</span>
-                            </h4>
-                            <a routerLink="/main/view-group" class="ct_bringle_btn">Ask To Join</a>
-                        </div>
-                    </figcaption>
-
-                </figure>
-
-            </div>
-            <div class="col-xxl-4 col-xl-6 col-lg-6 col-md-6 mb-4">
-                <figure class="ct_kitty_card">
-                    <div class="ct_kitty_img">
-                        <img src="/img/group_img_1.jpg" alt="">
-                    </div>
-                    <figcaption>
-                        <div class="d-flex align-items-center gap-2 justify-content-between">
-                            <h4 class="ct_fs_18 mb-0 ct_fw_600">Sparkle Kitty Club</h4>
-                            <div class="d-flex align-items-center gap-1">
-                                <img src="/img/location_black_icon.svg" alt="">
-                                <p class="mb-0 ct_fs_14">Delhi NCR</p>
-
-                            </div>
-
-                        </div>
-
-                        <div class="mt-3">
-                            <div class="d-flex align-items-center">
-                                <img src="/img/profile_1.jpg" alt="" class="ct_img_30">
-                                <img src="/img/profile_2.jpg" alt="" class="ct_img_30" style="margin-left: -15px;">
-                                <img src="/img/profile_3.jpg" alt="" class="ct_img_30" style="margin-left: -15px;">
-                                <img src="/img/profile_4.jpg" alt="" class="ct_img_30" style="margin-left: -15px;">
-                                <p class="mb-0 ct_fs_12 ms-2">10 members</p>
-                            </div>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between gap-2">
-                            <h4 class="mb-0">
-                                <span class=" ct_fs_16 ct_bringle_text ct_fw_600">₹1000</span><span
-                                    class="ct_fs_12 ct_text_666">/ Person</span>
-                            </h4>
-                            <a routerLink="/main/view-group" class="ct_bringle_btn">Ask To Join</a>
-                        </div>
-                    </figcaption>
-                </figure>
-            </div>
-        </div>
-    </div>
+            </div> -->
 </div>

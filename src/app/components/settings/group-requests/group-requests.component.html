@@ -1,0 +1,46 @@
+<div class="d-flex align-items-center justify-content-between gap-3">
+    <h4 class="ct_fs_26 ct_fw_600 ct_bringle_text mb-0">Group Requests</h4>
+    <div class="ct_setting_list_filter">
+        <i class="fa-solid fa-list-ul"></i>
+    </div>
+</div>
+
+<div *ngIf="data?.length == 0">
+    <p class="text-center py-3">No requests available</p>
+</div>
+<div class="ct_mt_30" *ngFor="let item of data">
+    <ul class="ct_member_user_list ct_main_page_scroll pe-3">
+        <li>
+            <div class="d-flex align-items-center gap-3">
+                <img [src]="item?.profile_image ? item?.profile_image : 'img/np_pro.png'" alt=""
+                    class="ct_img_62 ct_white_border_1" />
+                <div>
+                    <h5 class="ct_fs_14 ct_fw_600 mb-0">
+                        {{item?.full_name}}
+                    </h5>
+                </div>
+            </div>
+            @if(item?.status == 0){
+            <div class="ct_w_100_575 d-flex align-items-center gap-2">
+                <button class="ct_bringle_btn px-4 ct_h_40 ct_w_100_575" (click)="accept(item)">Accept</button>
+                <button class="ct_bringle_btn ct_outline_bringle_btn px-4 ct_h_40 ct_w_100_575"
+                    (click)="reject(item)">Reject</button>
+            </div>
+            }
+            @if(item?.status == 2){
+            <div class="ct_w_100_575 d-flex align-items-center gap-2">
+                <button class="ct_bringle_btn ct_outline_bringle_btn px-4 ct_h_40 ct_w_100_575">Rejected</button>
+            </div>
+            }
+            @if(item?.status == 1){
+            <div class="ct_w_100_575 d-flex align-items-center gap-2">
+                <button class="ct_bringle_btn px-4 ct_h_40 ct_w_100_575">Accepted</button>
+            </div>
+            }
+        </li>
+    </ul>
+</div>
+
+<div class="ct_loader_main" *ngIf="loading">
+    <div class="loader"></div>
+</div>

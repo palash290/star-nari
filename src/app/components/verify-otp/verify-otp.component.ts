@@ -50,19 +50,19 @@ export class VerifyOtpComponent {
     this.Form.markAllAsTouched()
     if (this.Form.valid) {
       this.isLoading = true;
-      const formURlData = new URLSearchParams()
-      formURlData.set('phone_number', this.userNumber)
-      formURlData.set('otp', this.Form.value.otp)
-      // formURlData.set('newPassword', this.Form.value.password)
+      const formURlData = new URLSearchParams();
+      formURlData.set('phone_number', `+91${this.userNumber}`);
+      formURlData.set('otp', this.Form.value.otp);
+      // formURlData.set('newPassword', this.Form.value.password);
       this.service
         .post('public/verify-otp', formURlData.toString())
         .subscribe({
           next: (resp: any) => {
             if (resp.success == true) {
               this.isLoading = false;
-              localStorage.setItem('nariToken', resp.data.token)
+              localStorage.setItem('nariToken', resp.data.token);
               this.toastr.success(resp.message);
-              debugger
+              localStorage.setItem('nariId', resp.data.user.user_id);
               if (resp.data.user.signup_stage == 0) {
                 this.route.navigateByUrl('/about-yourself');
               } else if (resp.data.user.signup_stage == 1) {
@@ -90,7 +90,7 @@ export class VerifyOtpComponent {
   resendOtp() {
     this.isLoadingResend = true
     const formURlData = new URLSearchParams()
-    formURlData.set('phone_number', this.userNumber)
+    formURlData.set('phone_number', `+91${this.userNumber}`)
     formURlData.set('fcm_token', this.fcm)
     this.service
       .post('public/login', formURlData.toString())

@@ -8,14 +8,21 @@ import { HttpInterceptorService } from './interceptors/http.interceptor';
 import { provideAuth, getAuth } from '@angular/fire/auth';
 import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
 const firebaseConfig = {
-apiKey: "AIzaSyBHhUuJmVp97wLaEKk0d0TzDrxL_AQA5Ng",
-  authDomain: "star-nari.firebaseapp.com",
-  projectId: "star-nari",
-  storageBucket: "star-nari.firebasestorage.app",
-  messagingSenderId: "621479880031",
-  appId: "1:621479880031:web:3f19587bc50770614502ea",
-  measurementId: "G-W7W442N7WY",
-  vapidKey: 'BEth1UNGEwtbRvYprqD72fnfDj1J46db9pD5BoteN7rvaWgN0NHTKwd9l53DfqyUAbXqyTnDyPRcJ3apOXCyrb0'
+  // apiKey: "AIzaSyBHhUuJmVp97wLaEKk0d0TzDrxL_AQA5Ng",
+  // authDomain: "star-nari.firebaseapp.com",
+  // projectId: "star-nari",
+  // storageBucket: "star-nari.firebasestorage.app",
+  // messagingSenderId: "621479880031",
+  // appId: "1:621479880031:web:3f19587bc50770614502ea",
+  // measurementId: "G-W7W442N7WY",
+  apiKey: "AIzaSyBvCHtX9NEPuy0xv_XMmeFCZwEP3-eY8ow",
+  authDomain: "starnari.firebaseapp.com",
+  projectId: "starnari",
+  storageBucket: "starnari.firebasestorage.app",
+  messagingSenderId: "62691938217",
+  appId: "1:62691938217:web:abc7cfef8197acaad13eb8",
+  measurementId: "G-HVVK0BHS3G",
+  vapidKey: 'BHfbUc8KNBPUSGuo4LsyJOI0S4Wt1VUgJPitfDEV4gAputXhtDa_OGKUsj38amOHpoZRlVOfexdkTWsFa6BpbJw'
 };
 const scrollConfig: InMemoryScrollingOptions = {
   scrollPositionRestoration: 'top',

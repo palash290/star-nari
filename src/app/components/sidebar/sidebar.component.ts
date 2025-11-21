@@ -16,13 +16,17 @@ export class SidebarComponent {
   constructor(private router: Router, private commonService: CommonService) { }
 
   ngOnInit() {
-    this.getDetails();
+    this.commonService.refreshSidebar$.subscribe(() => {
+      this.getDetails();
+    });
   }
 
   getDetails() {
     this.commonService.get('user/profile').subscribe({
       next: (resp: any) => {
         this.data = resp.data;
+        localStorage.setItem('nariId', resp.data.user_id);
+        localStorage.setItem('nariImg', resp.data.profile_image);
       },
       error: (error) => {
         console.log(error || 'Something went wrong!');

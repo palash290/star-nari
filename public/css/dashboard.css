@@ -1030,7 +1030,7 @@ header.ct_dash_header {
     margin-top: 20px;
 }
 
-.ct_like_comment_div ul {
+.ct_like_comment_div>ul {
     display: flex;
     align-items: center;
     gap: 20px;
@@ -2038,7 +2038,7 @@ a.add img {
     font-weight: 400;
     color: #4b5563;
     line-height: 1.5;
-    text-transform: capitalize;
+    /* text-transform: capitalize; */
     margin-bottom: 0;
 }
 
@@ -2126,12 +2126,13 @@ a.add img {
     gap: 4px;
 }
 
-.msg-body ul li img {
+.msg-body ul li>img {
     width: 33px;
     height: 33px;
     object-fit: cover;
     border-radius: 100px;
     border: 1px solid #0000001a;
+    flex-shrink: 0;
 }
 
 .msg-body ul .sender {
@@ -2158,11 +2159,11 @@ a.add img {
 .msg-body ul .sender:after {
     content: "";
     position: absolute;
-    bottom: -3px;
-    left: -15px;
+    bottom: 0px;
+    left: -7px;
     background-image: url(../img/left_arrow_chat.svg);
-    width: 17px;
-    height: 17px;
+    width: 15px;
+    height: 12px;
     z-index: 999;
     background-size: contain;
     background-repeat: no-repeat;
@@ -2194,11 +2195,11 @@ a.add img {
 .msg-body ul .repaly:after {
     content: "";
     position: absolute;
-    bottom: -2px;
-    right: -15px;
+    bottom: 0px;
+    right: -8px;
     background-image: url(../img/right_arrow_chat.svg);
-    width: 17px;
-    height: 17px;
+    width: 15px;
+    height: 12px;
     z-index: 999;
     background-size: contain;
     background-repeat: no-repeat;
@@ -2300,7 +2301,7 @@ a.add img {
     font-weight: 500;
     line-height: 1.5;
     color: #000;
-    padding-right: 115px;
+    padding-right: 40px;
     background-color: #A6A6A61F;
     background-clip: padding-box;
     border: 1px solid #A6A6A61F;
@@ -2309,7 +2310,7 @@ a.add img {
     appearance: none;
     border-radius: 12px;
     padding-left: 35px;
-    height: 48px;
+    /* height: 48px; */
     transition: border-color 0.15sease-in-out, box-shadow 0.15sease-in-out;
 }
 
@@ -2611,12 +2612,13 @@ button:focus {
     padding-top: 30px;
 }
 
-.ct_post_feed_img img {
+.ct_post_feed_img img,
+.ct_post_feed_img video {
     height: 100%;
     width: 100%;
     object-fit: cover;
     border-radius: 6px;
-    object-position: 0px 35%;
+    /* object-position: 0px 35%; */
 }
 
 .ct_post_feed_img {
@@ -3175,4 +3177,17 @@ button:focus {
     position: sticky;
     top: 0px;
     z-index: 1;
+}
+
+.ct_feed_media {
+    aspect-ratio: 4 / 4;
+    overflow: hidden;
+    position: relative;
+}
+
+.ct_feed_media img,
+.ct_feed_media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }

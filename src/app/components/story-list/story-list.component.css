@@ -17,3 +17,7 @@
    object-fit: cover;
    border: 2px solid #ff004c;
  }
+
+ .ct_story_video {
+   margin-inline: auto;
+ }

@@ -1,21 +1,22 @@
-/* .ct_story_horizontal_scroll {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  white-space: nowrap;
-  padding-bottom: 8px;
-  scroll-behavior: smooth;
+.ct_chat_dropdown ul.dropdown-menu.show li a {
+    padding: 5px 10px;
+    border-radius: 5px;
+
 }
 
-.ct_story_horizontal_scroll::-webkit-scrollbar {
-  height: 5px;
+.ct_chat_dropdown ul.dropdown-menu.show {
+    background-color: #58003f;
 }
 
-.ct_story_horizontal_scroll::-webkit-scrollbar-thumb {
-  background: #ccc;
-  border-radius: 10px;
+.ct_chat_dropdown ul.dropdown-menu.show li a {
+
+    color: rgb(255, 255, 255);
 }
 
-.ct_story_horizontal_scroll .item {
-  flex: 0 0 auto;
-} */
+.ct_chat_dropdown ul.dropdown-menu li:hover a {
+    background-color: #000;
+}
+
+.ct_chat_dropdown ul.dropdown-menu.show {
+    padding: 0px;
+}

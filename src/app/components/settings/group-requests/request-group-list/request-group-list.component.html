@@ -1,0 +1,30 @@
+<div class="d-flex align-items-center justify-content-between gap-3">
+    <h4 class="ct_fs_26 ct_fw_600 ct_bringle_text mb-0">Group Requests</h4>
+    <div class="ct_setting_list_filter">
+        <i class="fa-solid fa-list-ul"></i>
+    </div>
+</div>
+
+<div *ngIf="data?.length == 0">
+    <p class="text-center py-3">No requests available</p>
+</div>
+<div class="ct_mt_30" *ngFor="let item of data">
+    <div>
+        <ul>
+            <li>
+                <div class="d-flex align-items-center gap-3 ct_white_bg">
+                    <div>
+                        <img src="assets/img/entries__1.png" alt="">
+                    </div>
+                    <div>
+                        <h6 class="ct_fs_16 mb-1 ct_fw_600">{{item?.group_name}}</h6>
+                        <p class="mb-0 ct_fs_14" aria-colspan="ct_text_4B5563">{{item?.pending_request_count}} users
+                            requests </p>
+                        <h5 [routerLink]="['/main/settings/group-requests']" [queryParams]="{ group_id: item.group_id }"
+                            class="ct_fs_16 mt-2 ct_fw_600 ct_bringle_text ct_cursor_pointer">VIEW DETAILS</h5>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>

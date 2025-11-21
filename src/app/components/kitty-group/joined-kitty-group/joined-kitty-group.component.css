@@ -1,0 +1,27 @@
+.ct_chat_dropdown ul.dropdown-menu.show li a {
+    padding: 5px 10px;
+    border-radius: 5px;
+
+}
+
+.ct_chat_dropdown ul.dropdown-menu.show {
+    background-color: #58003f;
+}
+
+.ct_chat_dropdown ul.dropdown-menu.show li a {
+
+    color: rgb(255, 255, 255);
+}
+
+.ct_chat_dropdown ul.dropdown-menu li:hover a {
+    background-color: #000;
+}
+
+.ct_chat_dropdown ul.dropdown-menu.show {
+    padding: 0px;
+}
+
+.ct_feed_media {
+    aspect-ratio: auto;
+    max-height: 400px;
+}

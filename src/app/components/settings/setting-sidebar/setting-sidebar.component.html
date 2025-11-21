@@ -1,4 +1,4 @@
-<ul class="ct_settings_lists">
+<ul class="ct_settings_lists ct_custom_scroll">
     <div class="ct_setting_close">
         <i class="fa-solid fa-xmark"></i>
     </div>
@@ -33,6 +33,19 @@
             <img src="/img/apply_store.svg" alt="">
             My Store</a>
     </li>
+
+    <li>
+        <a routerLink="/main/settings/my-groups" [ngClass]="{ 'active': isActive('/main/settings/my-groups') }">
+            <img src="/img/my_group_icon.svg" alt="">
+            My Groups</a>
+    </li>
+    <li>
+        <a routerLink="/main/settings/requested-group-list"
+            [ngClass]="{ 'active': isActive('/main/settings/requested-group-list') }">
+            <img src="/img/group_request_icon.svg" alt="">
+            Group Request</a>
+    </li>
+
     <li>
         <a routerLink="/main/settings/my-entries" [ngClass]="{ 'active': isActive('/main/settings/my-entries') }">
             <img src="/img/mt-entries.svg" alt="">

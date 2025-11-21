@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, signal, } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Injectable } from '@angular/core';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { Router } from '@angular/router';
 import { environment } from '../../environments/environment';
 @Injectable({
@@ -20,6 +20,10 @@ export class CommonService {
     return this.http.post<T>(this.baseUrl + url, data)
   };
 
+  patch<T, U>(url: string, data: U): Observable<T> {
+    return this.http.patch<T>(this.baseUrl + url, data)
+  };
+
   update<T, U>(url: string, data: U): Observable<T> {
     return this.http.post<T>(this.baseUrl + url, data)
   };
@@ -27,4 +31,13 @@ export class CommonService {
   delete<T>(url: string): Observable<T> {
     return this.http.delete<T>(this.baseUrl + url);
   };
+
+  private refreshSidebarSource = new BehaviorSubject<void | null>(null);
+  refreshSidebar$ = this.refreshSidebarSource.asObservable();
+
+  triggerRefresh() {
+    this.refreshSidebarSource.next(null);
+  }
+  
+
 }

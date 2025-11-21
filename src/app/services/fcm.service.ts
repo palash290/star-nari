@@ -10,6 +10,7 @@ export class FcmService {
 
   private messaging = getMessaging(initializeApp(environment.firebaseConfig));
 
+
   async requestPermissionAndGetToken() {
     try {
       const permission = await Notification.requestPermission();
@@ -22,7 +23,7 @@ export class FcmService {
         vapidKey: environment.firebaseConfig.vapidKey
       });
 
-      console.log('✅ Firebase Token:', token);
+      //console.log('✅ Firebase Token:', token);
       return token;
     } catch (error) {
       console.error('Error getting Firebase token:', error);
@@ -31,8 +32,16 @@ export class FcmService {
   }
 
   listenForMessages() {
+    // onMessage(this.messaging, (payload) => {
+    //   console.log('📩 Message received:', payload);
+    // });
     onMessage(this.messaging, (payload) => {
-      console.log('📩 Message received:', payload);
+      console.log("Message received:", payload);
+
+      new Notification(payload.notification?.title || 'New alert', {
+        body: payload.notification?.body || '',
+        icon: '/img/calender_bg_icon.png'
+      });
     });
   }
 

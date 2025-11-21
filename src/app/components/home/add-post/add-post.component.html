@@ -1,19 +1,18 @@
-<div class="ct_white_bg">
+<!-- <div class="ct_white_bg">
     <div class="d-flex gap-2 justify-content-between">
         <div class="d-flex gap-2 w-100">
-            <img src="/img/user_1.png" alt="" class="ct_img_40" />
+            <img [src]="img ? img : '/img/np_pro.png'" alt="" class="ct_img_40" />
             <textarea type="text" class="form-control bg-tranaprent border-0 ct_text_86898E"
                 placeholder="Share something"></textarea>
         </div>
         <div>
-            <img src="/img/emogi_icon.svg" alt="" />
+
         </div>
     </div>
 
     <div class="d-flex align-items-center justify-content-between gap-3 mt-4 ct_flex_col_575">
         <ul class="d-flex align-items-center gap-2 gap-sm-4">
             <li class="">
-
                 <div class="d-flex align-items-center gap-2" data-bs-target="#ct_create_new_post"
                     data-bs-toggle="modal">
                     <img src="/img/material-symbols_image-outline.png" alt="" />
@@ -27,9 +26,9 @@
             </li>
             <li class="d-flex align-items-center gap-2">
                 <img src="/img/material-symbols-light_globe.png" alt="" />
-                <select class="form-control border-0 p-0">
-                    <option value="">Public</option>
-                    <option value="">Private</option>
+                <select class="form-control border-0 p-0" [(ngModel)]="postStatus">
+                    <option value="EVERYONE">Public</option>
+                    <option value="FOLLOWERS">Private</option>
                 </select>
             </li>
         </ul>
@@ -40,4 +39,101 @@
             </button>
         </div>
     </div>
+</div> -->
+
+
+
+
+
+<!-- Create new post modal S -->
+<div class="modal fade ct_create_new_post_modal ct_upload_story_modal " id="ct_create_new_post" tabindex="-1" aria-labelledby="login_modalLabel" aria-hidden="true"
+    aria-labelledby="ct_create_new_postLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h1 class="modal-title ct_fs_20 ct_fw_600 ct_bringle_text text-center">
+                    Create New Post
+                </h1>
+                <button type="button" class="btn-close ct_close_btn" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body pb-4">
+                <div class="text-center ct_mt_30">
+                    <img src="/img/upload_camera_icon.png" alt="" />
+                    <div class="mt-4 mb-3">
+                        <h4 class="ct_text_6B7280 ct_fs_18 text-center">
+                            Drag photos and videos here
+                        </h4>
+                        <label for="ct_profile_update22">
+                            <input type="file" class="d-none" id="ct_profile_update22" (change)="onFileSelected($event)"
+                                accept="image/*,video/*">
+                            <div class="ct_story_upload_btn">
+                                <p class="mb-0">Select from computer</p>
+                            </div>
+                        </label>
+                        <button hidden type="button" class="btn btn-secondary" #closeModal
+                            data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
+<!-- Create new post modal E -->
+
+
+<!-- Create new post modal S -->
+<div class="modal fade ct_create_new_post_modal ct_upload_story_modal modal-xl " id="ct_create_new_post2" tabindex="-1"
+    aria-labelledby="ct_create_new_postLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0 d-flex align-items-center justify-content-between gap-2">
+                <h1 class="modal-title ct_fs_20 ct_fw_600 ct_bringle_text text-center">
+                    Upload Post
+                </h1>
+                <button (click)="onSubmit()" type="button" class="ct_bringle_btn px-5">Post</button>
+            </div>
+            <div class="modal-body pb-4">
+                <div class="row">
+                    <!-- <div class="col-lg-5 mb-4 mb-lg-0">
+                        <img [src]="profileImg" alt="" class="ct_img_h_280 ct_border_radius_10" />
+                    </div> -->
+                    <div class="col-lg-5 mb-4 mb-lg-0">
+
+                        <!-- IMAGE PREVIEW -->
+                        <img *ngIf="previewType === 'IMAGE'" [src]="previewUrl"
+                            class="ct_img_h_280 ct_border_radius_10 ct_object_contain" />
+
+
+                        <!-- VIDEO PREVIEW -->
+                        <video *ngIf="previewType === 'VIDEO'" [src]="previewUrl"
+                            class="ct_img_h_280 ct_border_radius_10" controls></video>
+
+                    </div>
+
+                    <div class="col-lg-7 mb-4 mb-lg-0">
+                        <div class="d-grid h-100">
+                            <div>
+                                <div class="d-flex align-items-center gap-3 mb-4">
+                                    <img src="img/np_pro.png" alt="" class="ct_img_44">
+                                    <h6 class="ct_fs_20 mb-0 ct_fw_600">Shreya Sharmass</h6>
+                                </div>
+                                <textarea class="form-control ct_input h-auto" placeholder="Enter caption..." rows="4" [(ngModel)]="caption"
+                                    [ngModelOptions]="{standalone: true}"></textarea>
+                            </div>
+                            <!-- <div 
+                                class="mt-auto d-flex align-items-center justify-content-between gap-3 flex-wrap">
+                                <p class="mb-0">Location</p>
+                                <img src="img/location_black_icon.svg" alt="">
+                            </div> -->
+                            <button hidden type="button" class="btn btn-secondary" #closeModalAdd
+                                data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Create new post modal E -->
